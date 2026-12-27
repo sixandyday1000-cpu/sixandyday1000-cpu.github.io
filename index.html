@@ -403,7 +403,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><style>#ofs{display:block;width:100%;text-align:left;margin:0 0 14px;padding:12px 16px;border-radius:12px;font-weight:600;background:#161817;color:#f2efe8;border:0}#ofs.ok{background:var(--a2);color:var(--ac)}</style>
 <script>
 {// 把整個網頁存進手機並核對；出現 ✓ 才代表斷網也打得開。
-const VER='5c81fe0792',C='lawshell',el=document.getElementById('ofs'),SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;let busy=false,done=false,msg='';
+const VER='0c2a14d31c',C='lawshell',el=document.getElementById('ofs'),SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;let busy=false,done=false,msg='';
 const off=()=>{const o=document.getElementById('off');if(o&&o.textContent!==msg)o.textContent=msg};
 const say=(t,ok)=>{msg=t;done=!!ok;el.textContent=t;el.classList.toggle('ok',done);off()};
 new MutationObserver(off).observe(document.getElementById('dg'),{childList:true,subtree:true});
@@ -428,7 +428,7 @@ async function sync(){if(busy)return;busy=true;try{
  if(!have){say('這支手機沒有存成功，點這裡再試一次');return}
  const reg=await wait(navigator.serviceWorker.ready,20000).catch(()=>null);
  if(!reg){say('離線功能還沒啟動，點這裡再試一次');return}
- for(const k of await caches.keys())if(k!==C)await caches.delete(k);
+ for(const k of await caches.keys())if(k!==C&&!k.startsWith('app-'))await caches.delete(k);
  yes(have!==VER?'。條文有更新，關掉重新打開就會換上':'');
  }catch(x){say('還沒存好，點這裡再試一次')}finally{busy=false}}
 el.onclick=sync;navigator.storage?.persist?.().catch(()=>{});

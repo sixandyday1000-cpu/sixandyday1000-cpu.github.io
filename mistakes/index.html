@@ -1,0 +1,1021 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>國考錯題本</title><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="國考錯題本"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="description" content="司律第一試選擇題的錯題本。可以匯入阿摩的常錯匯出檔自動分類，或直接點錯的題號，再依章節和條文複習。資料只存在自己的裝置。"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161817">
+<style>
+/* 與「備考計畫」同一套樣式：米灰底、墨綠主色、黑色固定頁首、系統黑體 */
+:root{--bg:#f3f1ec;--cd:#fbfaf7;--tx:#1c1d1f;--mu:#6f6b62;--bd:#e0dcd1;--ac:#2b5d5a;--a2:#e3ece9;--ok:#3b7a57;--bad:#b0443a;--rs:#8d8a82;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121413;--cd:#1b1e1d;--tx:#e9e6df;--mu:#9a978f;--bd:#2d3230;--ac:#6fb3ae;--a2:#1c2b2a;--ok:#6fc093;--bad:#e58a7e;--rs:#7d7a73;--on:#0f1514;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121413;--cd:#1b1e1d;--tx:#e9e6df;--mu:#9a978f;--bd:#2d3230;--ac:#6fb3ae;--a2:#1c2b2a;--ok:#6fc093;--bad:#e58a7e;--rs:#7d7a73;--on:#0f1514;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,select,input{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;min-height:44px}
+button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+p{margin:0}
+/* 頁首 */
+header{background:#161817;color:#f2efe8;padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:12}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#hc{flex:1;font-size:14px}#hc b{font-size:27px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:0 3px}
+#hb{min-height:44px;margin:-4px -10px -4px 0;padding:0 10px;border:0;background:none;color:#9fd6cf;font-size:14px}
+.hs{font-size:12.5px;opacity:.72;padding-bottom:8px}
+.pg{height:3px;background:rgba(255,255,255,.14);margin:0 calc(-1*max(18px,env(safe-area-inset-right,0px))) 0 calc(-1*max(18px,env(safe-area-inset-left,0px)))}.pg i{display:block;height:100%;background:#6fb3ae}
+.wrap{max-width:640px;margin:0 auto;padding:14px max(18px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.hero{padding:12px 0 6px}.hero h1{font-size:34px;line-height:1.25;margin:0 0 2px;letter-spacing:-.01em;overflow-wrap:anywhere}.hero h1.m{font-size:28px}
+.mu,.hint{color:var(--mu);font-size:13px}.hint{margin-top:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-weight:400}
+.btn.main{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.btn.bg{min-height:54px;font-size:18px;font-weight:700;padding:0 26px;border-radius:14px}
+.btn.gh{font-weight:400;min-height:54px;font-size:16px;border-radius:14px;background:none;padding:0 20px}
+.btn.wide{display:block;width:100%;margin-top:12px;min-height:48px}.btn.main.wide{min-height:54px;font-size:18px;font-weight:700;border-radius:14px}
+.btn.sm{padding:0 14px}
+.btn.ok{color:var(--ok)}.btn.bad{color:var(--bad)}
+.btn.link{border:0;background:none;color:var(--ac);padding:0 4px;font-size:inherit}
+.btn.danger,.btn.tx{border:0;background:none;padding:8px 0}.btn.danger{color:var(--bad)}.btn.tx{color:var(--ac)}
+.status{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--a2);font-size:14px}.status.warn{color:var(--bad)}
+.sec{padding:18px 0 0}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;margin:0 0 6px}
+.sec-h span:first-child{font-weight:700}.sec-h span+span{font-size:13px;color:var(--mu)}
+/* 分段鈕 */
+.seg{display:flex;background:var(--a2);border-radius:12px;padding:3px;margin:4px 0 14px}
+.seg button{flex:1;border:0;background:none;min-height:42px;border-radius:9px;color:var(--mu);padding:4px 6px;white-space:nowrap}
+.seg button.on{background:var(--cd);color:var(--tx);font-weight:600}
+.dys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
+.dys button{border:0;background:none;padding:6px 0;min-height:48px;font-weight:600}.dys button.on{background:var(--ac);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:6px 14px}.chip small{margin-left:5px;color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.chip.on small{color:inherit}
+/* 列表 */
+.grp{border-bottom:1px solid var(--bd)}
+.grp-h{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;background:none;border:0;border-radius:0;text-align:left;padding:11px 0 7px;min-height:56px}
+.grp-name{min-width:0;display:flex;flex-direction:column-reverse}
+.grp-name .sub{font-size:12px;color:var(--mu)}.grp-name .nm{font-weight:600;overflow-wrap:anywhere}
+.grp-n{flex:none;color:var(--mu);font-size:14px;font-variant-numeric:tabular-nums}.grp-n b{color:var(--tx);font-size:15px}.grp-n small{font-size:14px}
+.bar{height:6px;background:var(--bd);border-radius:4px;margin:0 0 11px}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px}
+.qlist{padding:0 0 10px}
+.qr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--bd)}
+.qi{flex:1 1 150px;min-width:0}.qi b{font-weight:600;font-variant-numeric:tabular-nums}
+.qi small{display:block;color:var(--mu);font-size:12.5px;overflow-wrap:anywhere}
+.qs{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qa{display:flex;gap:8px;margin-left:auto}
+.tag{font-size:12.5px;margin-left:8px}.tag.due{color:var(--bad)}.tag.done{color:var(--ok)}
+.tbl{font-size:14px}
+.tbl .tr{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px 40px 50px;gap:6px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bd);font-variant-numeric:tabular-nums}
+.tbl .tr.th{color:var(--mu);font-size:13px;padding:4px 0}
+.tbl .tr>span:not(:first-child){text-align:right}
+.tbl .nm{overflow-wrap:anywhere}.tbl .nm small{display:block;color:var(--mu);font-size:12px}
+.tbl .due{font-weight:700}
+.low{color:var(--bad)}.hi{color:var(--ok)}
+.tbl .tr.tot{font-weight:600;background:var(--a2);border-radius:8px;border-bottom:0;padding:9px 8px;margin:10px -8px 0}
+/* 表單 */
+.lb{display:block;font-size:13px;color:var(--mu);margin:14px 0 4px}
+.in{width:100%;min-width:0;min-height:46px;font-size:16px}
+select.in{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-size:6px 6px;background-position:right 18px center,right 12px center;background-repeat:no-repeat}
+.two{display:flex;gap:12px}.two>div{flex:1;min-width:0}
+.note{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--a2)}
+.res{display:flex;gap:10px;margin-top:20px}
+.res button{flex:1;min-height:54px;border-radius:14px;font-size:18px;font-weight:700;color:var(--on)}
+.res .r-bad{background:var(--bad);border-color:var(--bad)}.res .r-ok{background:var(--ac);border-color:var(--ac)}
+/* 題號 */
+.nv{display:flex;align-items:center;gap:4px;margin:6px 0 2px -10px}
+.nv button{border:0;background:none;width:44px;height:44px;font-size:26px;line-height:1;padding:0;color:var(--ac)}
+.nv b{font-size:17px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.gh{font-size:16px;font-weight:700;margin:18px 0 6px}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.gh+.gr{margin-top:0}
+.gb{border:0;background:none;padding:0;min-height:46px;font-variant-numeric:tabular-nums}
+.gb.has{background:var(--a2)}
+.gb.w{background:var(--bad);color:var(--on);font-weight:700}.gb.r{background:var(--ac);color:var(--on);font-weight:700}
+.gbar{position:sticky;bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;background:var(--bg);border-top:1px solid var(--bd);padding:10px 0 14px;margin-top:18px}
+.gbar span{flex:1;white-space:nowrap}
+.gbar .btn.main{font-weight:700;padding:0 20px}
+.pk{display:grid;grid-template-columns:40px 1fr;padding:10px 0;border-bottom:1px solid var(--bd)}
+.pk-n{font-size:17px;font-weight:700;line-height:46px;font-variant-numeric:tabular-nums}
+.pk-b{min-width:0;display:grid;gap:4px}.pk-b small{color:var(--mu);font-size:13px}
+.il{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.il small{display:block;color:var(--mu);font-size:13px}.il b{font-size:17px;font-variant-numeric:tabular-nums}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0!important}
+.qd{padding:0 0 14px}.qd .act{display:flex;gap:8px}.qd .meta{font-size:13px;color:var(--mu);margin:10px 0 0}
+.qrow-h{display:flex;width:100%;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--bd);border-radius:0;text-align:left;padding:10px 0;min-height:56px}
+.qrow-h .qi{flex:1}
+.empty{padding:28px 0;color:var(--mu)}
+/* 說明 */
+.wkp div{display:grid;grid-template-columns:72px 1fr;padding:11px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.nvb{display:flex;justify-content:flex-end;margin:-6px 0 -10px}
+/* 歡迎頁 */
+body.su header,body.su .tabs{display:none}
+body.su .wrap{padding-top:0;padding-bottom:0;max-width:560px}
+.wel{min-height:100vh;min-height:100dvh;padding:calc(12px + env(safe-area-inset-top,0px)) 2px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.wel img{width:88px;height:88px;border-radius:20px;margin-top:9vh;display:block}
+.wel h1{font-size:40px;line-height:1.3;margin:20px 0 8px;letter-spacing:-.01em}.wel p{font-size:17px}
+.wel .wkp{margin-top:18px;border-top:1px solid var(--bd)}
+.wel .ct{text-align:center;font-size:13px;margin-top:6px}.wel .btn.gh{width:100%;margin-top:10px}.wel .btn.tx{width:100%;margin-top:6px}
+/* 分頁列 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{display:flex}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);padding:13px 2px 12px;font-size:14.5px;font-weight:600;border-radius:0;position:relative}
+.tabs button.on{color:var(--ac)}.tabs button.on:after{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;background:var(--ac);border-radius:0 0 3px 3px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;background:#161817;color:#f2efe8;border:1px solid rgba(255,255,255,.14);padding:9px 16px;border-radius:14px;width:max-content;max-width:min(92vw,520px);display:flex;gap:14px;align-items:center;font-size:14px}
+.toast button{background:none;border:0;color:#9fd6cf;padding:0 4px;white-space:nowrap}
+#sp{position:fixed;inset:0;z-index:40;background:#161817;display:grid;place-items:center;pointer-events:none;animation:sp .3s .5s forwards}#sp img{width:96px;height:96px;border-radius:22px}
+@keyframes sp{to{opacity:0;visibility:hidden}}
+@media(max-width:350px){.seg button{font-size:14px;padding:4px 2px}.gbar .btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#sp{display:none}}
+</style>
+</head><body>
+
+<div id="sp"><img src="data:image/png;base64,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" alt=""></div>
+<header><div class="hr"><div id="hc"></div><button id="hb" type="button" data-act="guide">說明</button></div><div class="hs" id="hdr-sum"></div><div class="pg"><i id="hp"></i></div></header>
+<main class="wrap">
+  <section id="v-guide" hidden></section>
+  <input type="file" id="bk-file" accept=".json,application/json" hidden>
+  <div id="main">
+  <div id="status" class="status" hidden></div>
+
+  <section id="v-review" hidden></section>
+
+  <section id="v-add" hidden>
+    <div class="seg" id="ad-seg">
+      <button type="button" data-act="admode" data-v="grid">點題號</button><button type="button" data-act="admode" data-v="file">匯入檔案</button><button type="button" data-act="admode" data-v="one">單題</button>
+    </div>
+    <div id="ad-grid">
+      <div class="dys" id="g-vols"></div>
+      <div class="nv"><button type="button" data-act="gyear" data-v="-1" aria-label="前一年">‹</button><b id="g-year"></b><button type="button" data-act="gyear" data-v="1" aria-label="後一年">›</button></div>
+      <p class="hint" style="margin-top:0">點一下是錯，再點是對，第三下取消。有底色的是記過的。</p>
+      <div id="g-grid"></div>
+      <div id="g-picks"></div>
+      <div class="gbar" id="g-bar" hidden><span id="g-sum"></span><button type="button" class="btn sm" data-act="gclear">清除</button><button type="button" class="btn main sm" id="g-save" data-act="gsave">全部存入</button></div>
+    </div>
+    <div id="ad-file" hidden>
+      <section class="hero"><h1>匯入錯題</h1></section><p>在阿摩把「常錯」題目匯出成 .html 檔，再選那個檔。可以一次選好幾個。</p>
+      <button type="button" class="btn main wide" id="im-btn">選擇匯出檔</button>
+      <input type="file" id="im-file" accept=".html,.htm,text/html" multiple hidden>
+      <p class="hint">每次匯出整份就好，記過的題目不會重複。</p>
+      <div id="im-out"></div>
+    </div>
+    <div class="sec" id="ad-one" style="margin-top:14px" hidden>
+      <span class="lb" style="margin-top:0">卷別</span>
+      <div class="dys" id="a-vols"></div>
+      <span class="lb">科目</span>
+      <div class="chips" id="a-subs"></div>
+      <div class="two">
+        <div><label class="lb" for="a-year">年度（民國）</label><input class="in" id="a-year" type="number" inputmode="numeric" min="80" max="150" placeholder="114"></div>
+        <div><label class="lb" for="a-qno">題號</label><input class="in" id="a-qno" type="number" inputmode="numeric" min="1" max="200" placeholder="23" enterkeyhint="next"></div>
+      </div>
+      <label class="lb" for="a-art">條文（選填，多條用逗號隔開）</label>
+      <input class="in" id="a-art" type="text" inputmode="text" placeholder="例：767，或 43-1" autocomplete="off">
+      <div id="a-chwrap">
+        <label class="lb" for="a-chap">章節 <span id="a-auto" style="text-transform:none;letter-spacing:0"></span></label>
+        <select class="in" id="a-chap"></select>
+      </div>
+      <div class="note" id="a-note" hidden></div>
+      <div class="res">
+        <button class="r-bad" id="a-wrong" type="button">錯</button>
+        <button class="r-ok" id="a-right" type="button">對</button>
+      </div>
+      <p class="hint">同一題再按一次，作答次數會加 1；按「錯」才會增加答錯次數。</p>
+    </div>
+  </section>
+
+  <section id="v-stats" hidden></section>
+
+  <section id="v-list" hidden>
+    <div class="filters" id="lf" style="margin-top:14px">
+      <select class="in" id="lf-sub" aria-label="科目"></select>
+      <select class="in" id="lf-st" aria-label="狀態">
+        <option value="all">全部狀態</option><option value="due">待複習</option><option value="done">已掌握</option><option value="unc">未分章節</option>
+      </select>
+      <select class="in" id="lf-chap" aria-label="章節" hidden></select>
+      <select class="in" id="lf-year" aria-label="年度"></select>
+      <input class="in" id="lf-q" type="search" inputmode="search" placeholder="搜尋題號或條文" aria-label="搜尋題號或條文">
+    </div>
+    <div id="list-body"></div>
+  </section>
+  </div>
+</main>
+
+<div class="tabs" role="tablist"><div class="tabs-in">
+  <button type="button" data-tab="review" role="tab">複習<span class="nb" id="nb-due" hidden></span></button>
+  <button type="button" data-tab="add" role="tab">新增</button>
+  <button type="button" data-tab="stats" role="tab">統計</button>
+  <button type="button" data-tab="list" role="tab">題目</button>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var REF={"CHS":{"憲法":["總綱（§1–6）","人民之權利義務（§7–24）","總統（§35–52）","行政（§53–61）","立法（§62–76）","司法・憲法訴訟（§77–82、憲訴法）","考試・監察（§83–106）","中央與地方・地方制度（§107–128）","基本國策（§137–169）","憲法增修條文・修憲","其他（憲法）","（無法判定）"],"行政法":["行政法總論（法律原則・行政處分・行政契約）","行政程序法","行政罰法","行政訴訟法","訴願法","國家賠償法・損失補償","行政執行法","地方制度法","公務員法（懲戒・任用・保障）","資訊・個資相關法規","其他行政法規","（無法判定）"],"國際公法":["國際法淵源・國際法與國內法","條約法","國家・承認・繼承","國家管轄・豁免・外交領事","海洋法・領土","國際責任","國際組織・聯合國","使用武力・武裝衝突・人道法","國際人權・國際刑法","國際爭端解決・國際法院","（無法判定）"],"國際私法":["國際管轄・外國判決承認","通則（反致・公序良俗・本國法住所地法）","權利主體（行為能力・失蹤宣告）","法律行為與債（契約・侵權・不當得利）","物權","親屬（婚姻・父母子女・收養・監護）","繼承・遺囑","（無法判定）"],"刑法":["總則：法例（§1–11）","總則：刑事責任（故意過失・責任能力・正當防衛・緊急避難）（§12–24）","總則：未遂犯（§25–27）","總則：共犯（§28–31）","總則：刑罰種類・沒收（§32–46）","總則：累犯・數罪併罰（§47–56）","總則：刑之酌科及加減（§57–73）","總則：緩刑・假釋（§74–79-3）","總則：時效・保安處分（§80–99）","分則：國家法益（內亂外患・瀆職・妨害公務）（§100–148）","分則：妨害秩序・脫逃・藏匿人犯・偽證誣告（§149–172）","分則：公共危險（§173–194）","分則：偽造貨幣・有價證券・文書・印文（§195–220）","分則：妨害性自主・風化・婚姻家庭（§221–245）","分則：褻瀆祀典・妨害農工商・賭博（§246–270）","分則：殺人・傷害・墮胎・遺棄（§271–295）","分則：妨害自由・名譽信用・秘密（§296–319-6）","分則：竊盜・搶奪・強盜（§320–334）","分則：侵占・詐欺背信・恐嚇擄人勒贖（§335–348-1）","分則：贓物・毀損・妨害電腦使用（§349–363）","（無法判定）"],"刑事訴訟法":["總則：管轄・迴避・辯護人輔佐人（§1–38）","總則：文書・送達・期日期間（§39–70）","總則：傳喚拘提・訊問・羈押（§71–121）","總則：搜索扣押（§122–153）","總則：證據（自白・傳聞・證人・鑑定・勘驗）（§154–219）","總則：裁判（§220–227）","偵查・起訴（§228–270）","審判（§271–318）","自訴（§319–343）","上訴・抗告（§344–419）","再審・非常上訴（§420–447）","簡易・協商程序（§448–455-11）","執行（§456–486）","附帶民事訴訟（§487–506）","（無法判定）"],"法律倫理":["（整科，無章節）"],"民法":["總則：法例・人・物（§1–70）","總則：法律行為（行為能力・意思表示）（§71–98）","總則：條件期限・無效撤銷（§99–124）","總則：代理（§103–110）","總則：消滅時效（§125–147）","總則：權利行使（§148–152）","債總：契約之成立（§153–166-1）","債總：代理權授與・無因管理・不當得利（§167–183）","債總：侵權行為（§184–198）","債總：債之標的・損害賠償（§199–218-1）","債總：債之效力（§219–269）","債總：多數債務人及債權人（§270–293）","債總：債之移轉（§294–306）","債總：債之消滅（§307–344）","各論：買賣・互易（§345–399）","各論：交互計算・贈與（§400–420）","各論：租賃（§421–463-1）","各論：使用借貸・消費借貸（§464–481）","各論：僱傭・承攬・出版（§482–527）","各論：委任・經理人・居間・行紀（§528–588）","各論：寄託・倉庫・運送（§589–666）","各論：合夥・隱名合夥（§667–709）","各論：指示證券・終身定期金・和解（§710–738）","各論：保證・人事保證（§739–756-9）","物權：通則（§757–764）","物權：所有權（§765–831）","物權：地上權・農育權・不動產役權（§832–859-4）","物權：抵押權（§860–883）","物權：質權（§884–910）","物權：典權・留置權（§911–939）","物權：占有（§940–966）","親屬：通則・婚姻（§967–1003, §1049–1058）","親屬：夫妻財產制（§1004–1048）","親屬：父母子女（§1059–1090）","親屬：監護（§1091–1113-1）","親屬：扶養・家・親屬會議（§1114–1137）","繼承：繼承人・應繼分（§1138–1146）","繼承：效力・遺產分割・限定繼承・拋棄（§1147–1185）","繼承：遺囑・特留分（§1186–1225）","（無法判定）"],"民事訴訟法":["總則：管轄・法院職員迴避（§1–39）","總則：當事人・共同訴訟・訴訟參加・訴訟代理（§40–76）","總則：訴訟費用・訴訟救助（§77-1–114）","總則：訴訟程序通則・期日期間・停止・言詞辯論（§115–220）","總則：裁判（判決・裁定）（§221–243）","第一審：起訴・訴之變更追加・反訴・準備程序（§244–276）","第一審：證據（舉證責任・證人・鑑定・書證）（§277–376-2）","和解・調解・判決效力（§377–426）","簡易程序・小額程序（§427–436-32）","上訴：第二審・第三審（§438–481）","抗告・再審（§482–507）","督促程序・保全程序・公示催告（§508–557）","其他（§558起）","（無法判定）"],"公司法":["通則（§1–28）","無限公司（§29–97）","有限公司（§98–113）","兩合公司（§114–127）","股份有限公司：設立（§128–155）","股份有限公司：股份・股票・特別股（§156–169）","股份有限公司：股東會（§170–191）","股份有限公司：董事・董事會（§192–215）","股份有限公司：監察人（§216–227）","股份有限公司：會計（§228–245）","股份有限公司：公司債（§246–265）","股份有限公司：發行新股（§266–276）","股份有限公司：變更章程・增減資（§277–281）","股份有限公司：重整（§282–314）","解散・合併・分割・清算（§315–355）","閉鎖性公司（§356-1起）","關係企業（§369-1起）","外國公司（§370–386）","登記・罰則・其他","（無法判定）"],"保險法":["總則（§1–12）","契約通則：保險利益・金額・成立效力（§13–34）","複保險（§35–38）","契約通則：保險人責任・代位・危險通知（§39–63）","告知義務・時效・契約解除（§64–69）","財產保險：火災・海上・陸空（§70–89）","財產保險：責任・保證保險（§90–100）","人身保險：人壽保險（§101–124）","人身保險：健康保險（§125–130）","人身保險：傷害・年金（§131–135）","保險業（§136–178）","（無法判定）"],"票據法":["通則：票據行為・代理・偽造變造（§1–21）","時效・利益償還（§22–23）","匯票：發票（§24–28）","匯票：背書（§29–41）","匯票：承兌・參加承兌（§42–57）","匯票：保證（§58–64）","匯票：到期日・付款・參加付款（§65–84）","匯票：追索權（§85–105）","匯票：拒絕證書・複本・謄本（§106–119）","本票（§120–124）","支票（§125–145）","（無法判定）"],"證券交易法":["總則・定義（§1–13）","財報・公司治理：獨立董事・審計委員會（§14起）","發行通則・不法行為（§15–21）","公開發行・公開說明書・承銷（§22–43）","董監持股・委託書（§25–26-3）","公開收購・私募（§43-1起）","證券商（§44–92）","交易所・買賣（§93–126）","同業公會・其他（§127–154）","操縱・短線・內線交易（§155–157-1）","罰則・民事責任（§158–183）","（無法判定）"],"強制執行法":["總則・管轄・執行名義（§1–11）","聲明異議・債務人／第三人異議之訴（§12–18）","執行程序一般規定（§19–30-1）","參與分配・分配程序（§31–44）","動產執行（§45–74）","不動產執行（§75–114）","債權及其他財產權執行（§115–122）","物之交付・行為不行為執行（§123–129）","保全執行：假扣押・假處分（§130–140）","（無法判定）"],"法學英文":["法學英文（英美法・契約・訴訟等）"]},"RANGES":{"民法":[[1,70.99,"總則：法例・人・物（§1–70）"],[71,98.99,"總則：法律行為（行為能力・意思表示）（§71–98）"],[99,102.99,"總則：條件期限・無效撤銷（§99–124）"],[103,110.99,"總則：代理（§103–110）"],[111,124.99,"總則：條件期限・無效撤銷（§99–124）"],[125,147.99,"總則：消滅時效（§125–147）"],[148,152.99,"總則：權利行使（§148–152）"],[153,166.99,"債總：契約之成立（§153–166-1）"],[167,183.99,"債總：代理權授與・無因管理・不當得利（§167–183）"],[184,198.99,"債總：侵權行為（§184–198）"],[199,218.99,"債總：債之標的・損害賠償（§199–218-1）"],[219,269.99,"債總：債之效力（§219–269）"],[270,293.99,"債總：多數債務人及債權人（§270–293）"],[294,306.99,"債總：債之移轉（§294–306）"],[307,344.99,"債總：債之消滅（§307–344）"],[345,399.99,"各論：買賣・互易（§345–399）"],[400,420.99,"各論：交互計算・贈與（§400–420）"],[421,463.99,"各論：租賃（§421–463-1）"],[464,481.99,"各論：使用借貸・消費借貸（§464–481）"],[482,527.99,"各論：僱傭・承攬・出版（§482–527）"],[528,588.99,"各論：委任・經理人・居間・行紀（§528–588）"],[589,666.99,"各論：寄託・倉庫・運送（§589–666）"],[667,709.99,"各論：合夥・隱名合夥（§667–709）"],[710,738.99,"各論：指示證券・終身定期金・和解（§710–738）"],[739,756.99,"各論：保證・人事保證（§739–756-9）"],[757,764.99,"物權：通則（§757–764）"],[765,831.99,"物權：所有權（§765–831）"],[832,859.99,"物權：地上權・農育權・不動產役權（§832–859-4）"],[860,883.99,"物權：抵押權（§860–883）"],[884,910.99,"物權：質權（§884–910）"],[911,939.99,"物權：典權・留置權（§911–939）"],[940,966.99,"物權：占有（§940–966）"],[967,1003.99,"親屬：通則・婚姻（§967–1003, §1049–1058）"],[1004,1048.99,"親屬：夫妻財產制（§1004–1048）"],[1049,1058.99,"親屬：通則・婚姻（§967–1003, §1049–1058）"],[1059,1090.99,"親屬：父母子女（§1059–1090）"],[1091,1113.99,"親屬：監護（§1091–1113-1）"],[1114,1137.99,"親屬：扶養・家・親屬會議（§1114–1137）"],[1138,1146.99,"繼承：繼承人・應繼分（§1138–1146）"],[1147,1185.99,"繼承：效力・遺產分割・限定繼承・拋棄（§1147–1185）"],[1186,1225.99,"繼承：遺囑・特留分（§1186–1225）"]],"民事訴訟法":[[1,39.99,"總則：管轄・法院職員迴避（§1–39）"],[40,76.99,"總則：當事人・共同訴訟・訴訟參加・訴訟代理（§40–76）"],[77,114.99,"總則：訴訟費用・訴訟救助（§77-1–114）"],[115,220.99,"總則：訴訟程序通則・期日期間・停止・言詞辯論（§115–220）"],[221,243.99,"總則：裁判（判決・裁定）（§221–243）"],[244,276.99,"第一審：起訴・訴之變更追加・反訴・準備程序（§244–276）"],[277,376.99,"第一審：證據（舉證責任・證人・鑑定・書證）（§277–376-2）"],[377,426.99,"和解・調解・判決效力（§377–426）"],[427,437.99,"簡易程序・小額程序（§427–436-32）"],[438,481.99,"上訴：第二審・第三審（§438–481）"],[482,507.99,"抗告・再審（§482–507）"],[508,557.99,"督促程序・保全程序・公示催告（§508–557）"],[558,700,"其他（§558起）"]],"刑法":[[1,11.99,"總則：法例（§1–11）"],[12,24.99,"總則：刑事責任（故意過失・責任能力・正當防衛・緊急避難）（§12–24）"],[25,27.99,"總則：未遂犯（§25–27）"],[28,31.99,"總則：共犯（§28–31）"],[32,46.99,"總則：刑罰種類・沒收（§32–46）"],[47,56.99,"總則：累犯・數罪併罰（§47–56）"],[57,73.99,"總則：刑之酌科及加減（§57–73）"],[74,79.99,"總則：緩刑・假釋（§74–79-3）"],[80,99.99,"總則：時效・保安處分（§80–99）"],[100,148.99,"分則：國家法益（內亂外患・瀆職・妨害公務）（§100–148）"],[149,172.99,"分則：妨害秩序・脫逃・藏匿人犯・偽證誣告（§149–172）"],[173,194.99,"分則：公共危險（§173–194）"],[195,220.99,"分則：偽造貨幣・有價證券・文書・印文（§195–220）"],[221,245.99,"分則：妨害性自主・風化・婚姻家庭（§221–245）"],[246,270.99,"分則：褻瀆祀典・妨害農工商・賭博（§246–270）"],[271,295.99,"分則：殺人・傷害・墮胎・遺棄（§271–295）"],[296,319.99,"分則：妨害自由・名譽信用・秘密（§296–319-6）"],[320,334.99,"分則：竊盜・搶奪・強盜（§320–334）"],[335,348.99,"分則：侵占・詐欺背信・恐嚇擄人勒贖（§335–348-1）"],[349,400,"分則：贓物・毀損・妨害電腦使用（§349–363）"]],"刑事訴訟法":[[1,38.99,"總則：管轄・迴避・辯護人輔佐人（§1–38）"],[39,70.99,"總則：文書・送達・期日期間（§39–70）"],[71,121.99,"總則：傳喚拘提・訊問・羈押（§71–121）"],[122,153.99,"總則：搜索扣押（§122–153）"],[154,219.99,"總則：證據（自白・傳聞・證人・鑑定・勘驗）（§154–219）"],[220,227.99,"總則：裁判（§220–227）"],[228,270.99,"偵查・起訴（§228–270）"],[271,318.99,"審判（§271–318）"],[319,343.99,"自訴（§319–343）"],[344,419.99,"上訴・抗告（§344–419）"],[420,447.99,"再審・非常上訴（§420–447）"],[448,455.99,"簡易・協商程序（§448–455-11）"],[456,486.99,"執行（§456–486）"],[487,520,"附帶民事訴訟（§487–506）"]],"憲法":[[1,6.99,"總綱（§1–6）"],[7,24.99,"人民之權利義務（§7–24）"],[25,34.99,"其他（憲法）"],[35,52.99,"總統（§35–52）"],[53,61.99,"行政（§53–61）"],[62,76.99,"立法（§62–76）"],[77,82.99,"司法・憲法訴訟（§77–82、憲訴法）"],[83,106.99,"考試・監察（§83–106）"],[107,128.99,"中央與地方・地方制度（§107–128）"],[129,136.99,"其他（憲法）"],[137,169.99,"基本國策（§137–169）"],[170,175.99,"其他（憲法）"]],"公司法":[[1,28.99,"通則（§1–28）"],[29,97.99,"無限公司（§29–97）"],[98,113.99,"有限公司（§98–113）"],[114,127.99,"兩合公司（§114–127）"],[128,155.99,"股份有限公司：設立（§128–155）"],[156,169.99,"股份有限公司：股份・股票・特別股（§156–169）"],[170,191.99,"股份有限公司：股東會（§170–191）"],[192,215.99,"股份有限公司：董事・董事會（§192–215）"],[216,227.99,"股份有限公司：監察人（§216–227）"],[228,245.99,"股份有限公司：會計（§228–245）"],[246,265.99,"股份有限公司：公司債（§246–265）"],[266,276.99,"股份有限公司：發行新股（§266–276）"],[277,281.99,"股份有限公司：變更章程・增減資（§277–281）"],[282,314.99,"股份有限公司：重整（§282–314）"],[315,355.99,"解散・合併・分割・清算（§315–355）"],[356,368.99,"閉鎖性公司（§356-1起）"],[369,369.99,"關係企業（§369-1起）"],[370,386.99,"外國公司（§370–386）"],[387,449,"登記・罰則・其他"]],"保險法":[[1,12.99,"總則（§1–12）"],[13,34.99,"契約通則：保險利益・金額・成立效力（§13–34）"],[35,38.99,"複保險（§35–38）"],[39,63.99,"契約通則：保險人責任・代位・危險通知（§39–63）"],[64,69.99,"告知義務・時效・契約解除（§64–69）"],[70,89.99,"財產保險：火災・海上・陸空（§70–89）"],[90,100.99,"財產保險：責任・保證保險（§90–100）"],[101,124.99,"人身保險：人壽保險（§101–124）"],[125,130.99,"人身保險：健康保險（§125–130）"],[131,135.99,"人身保險：傷害・年金（§131–135）"],[136,178.99,"保險業（§136–178）"]],"票據法":[[1,21.99,"通則：票據行為・代理・偽造變造（§1–21）"],[22,23.99,"時效・利益償還（§22–23）"],[24,28.99,"匯票：發票（§24–28）"],[29,41.99,"匯票：背書（§29–41）"],[42,57.99,"匯票：承兌・參加承兌（§42–57）"],[58,64.99,"匯票：保證（§58–64）"],[65,84.99,"匯票：到期日・付款・參加付款（§65–84）"],[85,105.99,"匯票：追索權（§85–105）"],[106,119.99,"匯票：拒絕證書・複本・謄本（§106–119）"],[120,124.99,"本票（§120–124）"],[125,146,"支票（§125–145）"]],"證券交易法":[[1,13.99,"總則・定義（§1–13）"],[14,14.99,"財報・公司治理：獨立董事・審計委員會（§14起）"],[15,21.99,"發行通則・不法行為（§15–21）"],[22,24.99,"公開發行・公開說明書・承銷（§22–43）"],[25,26.99,"董監持股・委託書（§25–26-3）"],[27,43.0,"公開發行・公開說明書・承銷（§22–43）"],[43.01,43.99,"公開收購・私募（§43-1起）"],[44,92.99,"證券商（§44–92）"],[93,126.99,"交易所・買賣（§93–126）"],[127,154.99,"同業公會・其他（§127–154）"],[155,157.99,"操縱・短線・內線交易（§155–157-1）"],[158,183.99,"罰則・民事責任（§158–183）"]],"強制執行法":[[1,11.99,"總則・管轄・執行名義（§1–11）"],[12,18.99,"聲明異議・債務人／第三人異議之訴（§12–18）"],[19,30.99,"執行程序一般規定（§19–30-1）"],[31,44.99,"參與分配・分配程序（§31–44）"],[45,74.99,"動產執行（§45–74）"],[75,114.0,"不動產執行（§75–114）"],[114.01,122.99,"債權及其他財產權執行（§115–122）"],[123,129.99,"物之交付・行為不行為執行（§123–129）"],[130,148,"保全執行：假扣押・假處分（§130–140）"]]}};
+var RULES={"KW":{"公司法":[["股份有限公司：股東會（§170–191）",["股東會","委託書","表決權","徵求"]],["股份有限公司：董事・董事會（§192–215）",["董事會","董事長","董事","忠實","競業"]],["股份有限公司：股份・股票・特別股（§156–169）",["特別股","股票","庫藏","買回","轉讓股份"]],["股份有限公司：監察人（§216–227）",["監察人"]],["股份有限公司：公司債（§246–265）",["公司債"]],["有限公司（§98–113）",["有限公司"]],["通則（§1–28）",["保證","轉投資","貸與","負責人"]]],"保險法":[["複保險（§35–38）",["複保險"]],["財產保險：責任・保證保險（§90–100）",["責任保險"]],["人身保險：人壽保險（§101–124）",["人壽","死亡","受益人"]],["告知義務・時效・契約解除（§64–69）",["告知","據實說明"]],["契約通則：保險人責任・代位・危險通知（§39–63）",["代位","危險增加"]],["財產保險：火災・海上・陸空（§70–89）",["火災","海上","貨物"]]],"票據法":[["匯票：背書（§29–41）",["背書"]],["匯票：追索權（§85–105）",["追索"]],["匯票：承兌・參加承兌（§42–57）",["承兌"]],["匯票：保證（§58–64）",["保證"]],["支票（§125–145）",["支票"]],["本票（§120–124）",["本票"]],["通則：票據行為・代理・偽造變造（§1–21）",["偽造","變造","代理","簽名"]]],"證券交易法":[["操縱・短線・內線交易（§155–157-1）",["內線","短線","歸入權","操縱"]],["公開收購・私募（§43-1起）",["公開收購","私募"]],["財報・公司治理：獨立董事・審計委員會（§14起）",["審計委員會","獨立董事","財務報告"]],["證券商（§44–92）",["證券商"]],["公開發行・公開說明書・承銷（§22–43）",["公開說明書","承銷","公開發行"]]],"強制執行法":[["聲明異議・債務人／第三人異議之訴（§12–18）",["聲明異議","異議之訴","第三人異議"]],["保全執行：假扣押・假處分（§130–140）",["假扣押","假處分","定暫時狀態"]],["參與分配・分配程序（§31–44）",["分配","參與分配"]],["債權及其他財產權執行（§115–122）",["收取命令","移轉命令","薪資"]],["動產執行（§45–74）",["動產","查封"]],["不動產執行（§75–114）",["拍賣","不動產","拍定"]]],"民法":[["繼承：遺囑・特留分（§1186–1225）",["遺囑","特留分"]],["繼承：效力・遺產分割・限定繼承・拋棄（§1147–1185）",["繼承","遺產","拋棄繼承"]],["親屬：夫妻財產制（§1004–1048）",["夫妻財產","剩餘財產"]],["親屬：監護（§1091–1113-1）",["監護","輔助宣告"]],["親屬：父母子女（§1059–1090）",["父母","子女","婚生","認領","收養"]],["親屬：通則・婚姻（§967–1003, §1049–1058）",["離婚","結婚","婚姻","夫妻"]],["物權：抵押權（§860–883）",["抵押權"]],["物權：質權（§884–910）",["質權"]],["物權：所有權（§765–831）",["所有權","共有","相鄰"]],["物權：占有（§940–966）",["占有"]],["物權：地上權・農育權・不動產役權（§832–859-4）",["地上權","不動產役權","農育權"]],["物權：典權・留置權（§911–939）",["典權","留置權"]],["債總：侵權行為（§184–198）",["侵權","加害"]],["債總：債之消滅（§307–344）",["抵銷","清償","提存","免除"]],["各論：買賣・互易（§345–399）",["買賣","瑕疵擔保","出賣人","買受人"]],["各論：租賃（§421–463-1）",["租賃","承租","出租"]],["各論：保證・人事保證（§739–756-9）",["保證"]],["各論：合夥・隱名合夥（§667–709）",["合夥"]],["各論：委任・經理人・居間・行紀（§528–588）",["委任","居間","行紀"]],["各論：僱傭・承攬・出版（§482–527）",["承攬","僱傭"]],["總則：消滅時效（§125–147）",["時效"]],["總則：代理（§103–110）",["代理"]],["總則：法律行為（行為能力・意思表示）（§71–98）",["意思表示","行為能力","通謀","詐欺","脅迫"]],["債總：契約之成立（§153–166-1）",["要約","承諾","契約成立"]],["債總：債之效力（§219–269）",["給付遲延","債務不履行","不完全給付","債務人遲延"]]],"民事訴訟法":[["上訴：第二審・第三審（§438–481）",["上訴"]],["抗告・再審（§482–507）",["抗告","再審"]],["第一審：證據（舉證責任・證人・鑑定・書證）（§277–376-2）",["舉證","證據","證人","鑑定"]],["第一審：起訴・訴之變更追加・反訴・準備程序（§244–276）",["起訴","反訴","變更","追加","訴之"]],["總則：當事人・共同訴訟・訴訟參加・訴訟代理（§40–76）",["當事人","共同訴訟","訴訟參加","訴訟代理"]],["總則：管轄・法院職員迴避（§1–39）",["管轄"]],["總則：裁判（判決・裁定）（§221–243）",["判決","裁定","既判力"]],["和解・調解・判決效力（§377–426）",["和解","調解"]],["簡易程序・小額程序（§427–436-32）",["簡易","小額"]],["督促程序・保全程序・公示催告（§508–557）",["保全","假扣押","督促","公示催告","假處分"]]],"刑法":[["總則：刑事責任（故意過失・責任能力・正當防衛・緊急避難）（§12–24）",["故意","過失","正當防衛","緊急避難","責任能力"]],["總則：未遂犯（§25–27）",["未遂","中止","不能犯"]],["總則：共犯（§28–31）",["共同正犯","教唆","幫助","共犯","共謀"]],["總則：刑罰種類・沒收（§32–46）",["沒收","易科","罰金"]],["總則：累犯・數罪併罰（§47–56）",["累犯","併罰","數罪"]],["總則：刑之酌科及加減（§57–73）",["酌科","減輕","加重"]],["總則：緩刑・假釋（§74–79-3）",["緩刑","假釋"]],["總則：時效・保安處分（§80–99）",["時效","保安處分"]],["分則：公共危險（§173–194）",["公共危險","放火","不能安全駕駛"]],["分則：偽造貨幣・有價證券・文書・印文（§195–220）",["偽造","變造","印文"]],["分則：殺人・傷害・墮胎・遺棄（§271–295）",["殺人","傷害","墮胎","遺棄"]],["分則：妨害性自主・風化・婚姻家庭（§221–245）",["強制性交","性侵","猥褻","性自主"]],["分則：竊盜・搶奪・強盜（§320–334）",["竊盜","搶奪","強盜","竊取"]],["分則：侵占・詐欺背信・恐嚇擄人勒贖（§335–348-1）",["侵占","詐欺","背信","恐嚇","擄人勒贖"]],["分則：妨害自由・名譽信用・秘密（§296–319-6）",["妨害自由","誹謗","公然侮辱","名譽","妨害秘密"]],["分則：國家法益（內亂外患・瀆職・妨害公務）（§100–148）",["瀆職","貪污","公務員","妨害公務","內亂","外患"]],["分則：妨害秩序・脫逃・藏匿人犯・偽證誣告（§149–172）",["偽證","誣告","脫逃","藏匿","湮滅"]],["分則：贓物・毀損・妨害電腦使用（§349–363）",["贓物","毀損","毀棄","電腦"]]],"刑事訴訟法":[["總則：證據（自白・傳聞・證人・鑑定・勘驗）（§154–219）",["證據能力","傳聞","自白","證人","鑑定","勘驗","證明力"]],["總則：搜索扣押（§122–153）",["搜索","扣押"]],["總則：傳喚拘提・訊問・羈押（§71–121）",["羈押","拘提","逮捕","訊問","傳喚"]],["總則：管轄・迴避・辯護人輔佐人（§1–38）",["管轄","迴避","辯護"]],["偵查・起訴（§228–270）",["偵查","不起訴","緩起訴","再議","告訴","起訴"]],["審判（§271–318）",["審判","準備程序","簡式審判","交互詰問"]],["自訴（§319–343）",["自訴"]],["再審・非常上訴（§420–447）",["再審","非常上訴"]],["上訴・抗告（§344–419）",["上訴","抗告","不利益變更"]],["簡易・協商程序（§448–455-11）",["簡易判決","協商","簡易程序"]],["執行（§456–486）",["執行"]],["附帶民事訴訟（§487–506）",["附帶民事"]],["總則：裁判（§220–227）",["判決","裁定","免訴","不受理"]]]},"PK":{"憲法":[["總綱（§1–6）","國民|領土|國籍|中華民國為"],["人民之權利義務（§7–24）","平等|自由|財產權|隱私|言論|集會|訴訟權|生存權|工作權|比例原則|基本權|人身自由|宗教|職業|資訊自主|受益權|刑罰|法律保留|明確性"],["總統（§35–52）","總統|副總統|赦免|戒嚴|緊急命令"],["行政（§53–61）","行政院|閣揆|總預算|覆議|行政命令|組織法"],["立法（§62–76）","立法院|立法委員|不信任案|調查權|彈劾|質詢|免責|不受逮捕|人事同意|立法"],["司法・憲法訴訟（§77–82、憲訴法）","大法官|司法院|憲法法庭|憲訴|憲法訴訟|違憲審查|釋字|審判獨立|法官|裁判憲法審查"],["考試・監察（§83–106）","考試院|監察院|監察委員|公務人員|考試"],["中央與地方・地方制度（§107–128）","地方自治|中央與地方|自治條例|直轄市|縣|地方制度|自治"],["基本國策（§137–169）","基本國策|國防|教育|社會安全|原住民|兩性|環境|文化"],["憲法增修條文・修憲","增修條文|修憲|公民複決|修正案"]],"行政法":[["行政程序法","行政程序法"],["行政罰法","行政罰法|行政罰|裁罰"],["行政訴訟法","行政訴訟|行政法院|撤銷訴訟|課予義務|確認訴訟|暫時權利保護|停止執行"],["訴願法","訴願"],["國家賠償法・損失補償","國家賠償|損失補償|公有公共設施|國賠"],["行政執行法","行政執行|怠金|代履行|即時強制|直接強制"],["地方制度法","地方制度法|自治條例|自治事項|委辦事項"],["公務員法（懲戒・任用・保障）","公務員懲戒|公務人員|懲戒|任用|保障法|考績"],["資訊・個資相關法規","個人資料|資訊公開|個資"],["行政法總論（法律原則・行政處分・行政契約）","行政處分|行政契約|行政指導|行政計畫|法規命令|行政規則|裁量|信賴保護|比例原則|誠信|平等原則|法律保留|附款|公法契約"]],"國際公法":[["條約法","條約|維也納公約|保留"],["國家・承認・繼承","承認|國家繼承|國家要素|自決|政府"],["國家管轄・豁免・外交領事","管轄|豁免|外交|領事|引渡|庇護"],["海洋法・領土","海洋|領海|專屬經濟|大陸礁層|領土|公海|島"],["國際責任","國際責任|國家責任|不法行為|賠償|外交保護"],["國際組織・聯合國","聯合國|安理會|國際組織|大會|國際貨幣|世界貿易"],["使用武力・武裝衝突・人道法","武力|自衛|武裝衝突|人道|戰爭|日內瓦"],["國際人權・國際刑法","人權|國際刑事|種族滅絕|戰爭罪|危害人類"],["國際爭端解決・國際法院","國際法院|仲裁|爭端|管轄權"],["國際法淵源・國際法與國內法","習慣國際法|淵源|一般法律原則|強行法|國內法|國際法"]],"國際私法":[["國際管轄・外國判決承認","國際管轄|外國判決|外國法院|承認.*判決|管轄權|仲裁"],["權利主體（行為能力・失蹤宣告）","行為能力|失蹤|死亡宣告|權利能力|人格權"],["法律行為與債（契約・侵權・不當得利）","契約|侵權|不當得利|無因管理|債|法律行為|票據|代理"],["物權","物權|不動產|動產|所有權|抵押|質權"],["親屬（婚姻・父母子女・收養・監護）","婚姻|結婚|離婚|夫妻|子女|收養|監護|扶養|認領|婚生|身分"],["繼承・遺囑","繼承|遺囑|遺產"],["通則（反致・公序良俗・本國法住所地法）","反致|公序良俗|本國法|住所地法|國籍|準據法|法律衝突"]]},"PS":{"憲法":"憲法|憲訴|釋字|大法官|基本權|違憲|修憲|增修條文|立法院|總統|司法院","行政法":"行政程序法|行政訴訟法|行政罰法|訴願|行政執行|國家賠償|行政處分|行政契約|行政機關|地方制度法|公務員懲戒|行政法|裁量|法規命令|行政規則|公法上|行政救濟|行政院","國際公法":"國際法|條約|維也納|國際公法|國際法院|聯合國|海洋法|外交|領事|國家責任|國家管轄|豁免|承認|國際組織|武力|人道|自決","國際私法":"涉外民事法律適用法|涉民法|準據法|國際私法|國際管轄|外國判決|外國法|反致|法律衝突|本國法|住所地法"},"LA":{"行政程序法":"行程","行政罰法":"行罰","行政訴訟法":"行訴","訴願法":"訴願","國家賠償法":"國賠","行政執行法":"行執","地方制度法":"地制","公務員懲戒法":"懲戒","個人資料保護法":"個資","政府資訊公開法":"資訊公開","憲法訴訟法":"憲訴","憲法增修條文":"增修","涉外民事法律適用法":"涉民"},"MAX":{"民法":1225,"民事訴訟法":636,"刑法":363,"刑事訴訟法":485,"公司法":449,"保險法":178,"票據法":146,"證券交易法":183,"強制執行法":148},"NAMES":["證券投資人及期貨交易人保護法","民法繼承編施行法","公寓大廈管理條例","民法親屬編施行法","民法物權編施行法","組織犯罪防制條例","毒品危害防制條例","動產擔保交易法","民法債編施行法","少年事件處理法","民法總則施行法","消費者保護法","律師倫理規範","行政程序法","非訟事件法","證券交易法","商業會計法","洗錢防制法","國家賠償法","強制執行法","刑事訴訟法","期貨交易法","民事訴訟法","家事事件法","法院組織法","行政訴訟法","著作權法","保險法","銀行法","破產法","證交法","投保法","公司法","海商法","票據法","民訴法","律師法","土地法","信託法","勞基法","民訴§","刑訴法","刑訴§","強執法","公證法","強§","憲法","刑訴","民§","民訴","公§","票§","刑法","保§","民法","證§","刑§"]};
+var CHS=REF.CHS, RANGES=REF.RANGES;
+var VOLS=[['公法卷','公法',['憲法','行政法','國際公法','國際私法']],['刑事卷','刑事',['刑法','刑事訴訟法','法律倫理']],['民事卷','民事',['民法','民事訴訟法']],['商事卷','商事',['公司法','保險法','票據法','證券交易法','強制執行法','法學英文']]];
+var CODE={'憲法':'con','行政法':'adm','國際公法':'pil','國際私法':'ipl','刑法':'crl','刑事訴訟法':'cpr','法律倫理':'eth','民法':'civ','民事訴訟法':'cvp','公司法':'cmp','保險法':'ins','票據法':'bil','證券交易法':'sec','強制執行法':'enf','法學英文':'eng'};
+var SUBJ=[]; VOLS.forEach(function(v){v[2].forEach(function(s){SUBJ.push(s)})});
+function volOf(s){for(var i=0;i<VOLS.length;i++){if(VOLS[i][2].indexOf(s)>=0)return VOLS[i][0]}return ''}
+function noCh(s){return (CHS[s]||[]).length<=1}
+function chapLabel(s,c){if(noCh(s))return s; if(c==='（無法判定）')return '未分章節'; return c}
+var UNK='（無法判定）';
+
+var S={tab:'review',vol:'全部',sets:new Map(),flat:[],ready:false,showAllChap:false,showAllArt:false,open:new Set(),
+  ss:'',mode:'all',lf:{sub:'',st:'all',chap:'',year:'',q:'',more:60},openQ:'',confirmDel:'',
+  add:{vol:'公法卷',sub:'憲法',manual:false}};
+var DB=null, queues=new Map();
+
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function $(id){return document.getElementById(id)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pct(x){return x==null?'—':Math.round(x*100)+'%'}
+function accCls(x){return x==null?'':(x<0.4?'low':(x>=0.7?'hi':''))}
+function numOf(k){var n=parseInt(k,10);return isNaN(n)?999:n}
+function dispNo(k){if(String(k).charAt(0)==='x')return '（無題號）'; var m=/^(\d+)b+$/.exec(k); if(m)return m[1]+'（乙）'; return k}
+function qLabel(q){return q.y+'年 第'+dispNo(q.k)+(String(q.k).charAt(0)==='x'?'':'題')}
+
+/* ---------- data ---------- */
+function flatten(){
+  var out=[];
+  S.sets.forEach(function(d,id){
+    var q=d.q||{};
+    Object.keys(q).forEach(function(k){
+      var e=q[k]||{};
+      out.push({id:id,k:k,uid:id+'|'+k,y:d.y,s:d.s,j:d.j||volOf(d.s),c:e.c||UNK,a:e.a||[],at:e.at||0,w:e.w||0,l:e.l||'W',u:e.u||'',site:e.site,e:e});
+    });
+  });
+  S.flat=out;
+}
+function byUid(u){for(var i=0;i<S.flat.length;i++){if(S.flat[i].uid===u)return S.flat[i]}return null}
+function groupBy(arr,fn){var m=new Map();arr.forEach(function(x){var k=fn(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)});return m}
+function stat(list){var at=0,w=0,due=0;list.forEach(function(q){at+=q.at;w+=q.w;if(q.l==='W')due++});return {n:list.length,due:due,at:at,w:w,acc:at?(at-w)/at:null}}
+function volList(){return S.vol==='全部'?S.flat:S.flat.filter(function(q){return q.j===S.vol})}
+function sortQ(a,b){return (b.w-a.w)||(b.y-a.y)||(numOf(a.k)-numOf(b.k))}
+
+/* ---------- writes ---------- */
+function enqueue(id,fn){var p=(queues.get(id)||Promise.resolve()).catch(function(){}).then(fn);queues.set(id,p);return p}
+function writeEntry(id,k,entry,meta){
+  return enqueue(id,function(){
+    var ref=DB.collection('sets').doc(id);
+    return ref.get().then(function(snap){
+      var o={};o[k]=entry;
+      if(snap.exists)return ref.update({q:o});
+      return ref.set({y:meta.y,s:meta.s,j:meta.j,q:o});
+    });
+  });
+}
+function removeEntry(id,k){
+  return enqueue(id,function(){
+    var ref=DB.collection('sets').doc(id);
+    return ref.get().then(function(snap){
+      if(!snap.exists)return;
+      var d=JSON.parse(JSON.stringify(snap.data()));
+      if(d.q)delete d.q[k];
+      if(!d.q||Object.keys(d.q).length===0)return ref.delete();
+      return ref.set(d);
+    });
+  });
+}
+function fail(e){console.error(e);toast('沒有存成功，請再按一次')}
+function answer(uid,res){
+  var q=byUid(uid); if(!q||!DB)return;
+  var prev=q.e;
+  var ne=Object.assign({},q.e,{at:q.at+1,w:q.w+(res==='wrong'?1:0),l:res==='wrong'?'W':'R',u:today(),m:1});
+  writeEntry(q.id,q.k,ne,{y:q.y,s:q.s,j:q.j}).then(function(){
+    toast((res==='wrong'?'已記錄：又錯 · ':'已記錄：答對 · ')+qLabel(q),function(){writeEntry(q.id,q.k,prev,{y:q.y,s:q.s,j:q.j}).catch(fail)});
+  }).catch(fail);
+}
+function updateEntry(q,patch){
+  if(!DB)return;
+  writeEntry(q.id,q.k,Object.assign({},q.e,patch),{y:q.y,s:q.s,j:q.j}).then(function(){toast('已更新')}).catch(fail);
+}
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg,undo){
+  var el=$('toast'); el.textContent=''; var sp=document.createElement('span'); sp.textContent=msg; el.appendChild(sp);
+  if(undo){var b=document.createElement('button');b.type='button';b.textContent='復原';b.addEventListener('click',function(){el.hidden=true;undo()});el.appendChild(b)}
+  el.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.hidden=true},undo?6000:3200);
+}
+
+/* ---------- rendering helpers ---------- */
+function qRowReview(q,showSub){
+  var small=showSub?esc(q.s+' · '+chapLabel(q.s,q.c)):(q.a.length?esc(q.a.slice(0,4).join('、')):'');
+  return '<div class="qr"><div class="qi"><b>'+esc(qLabel(q))+'</b>'+(small?'<small>'+small+'</small>':'')+'</div>'
+   +'<div class="qs">作答 '+q.at+' · 錯 '+q.w+'</div>'
+   +'<div class="qa"><button type="button" class="btn ok sm" data-act="right" data-uid="'+esc(q.uid)+'">答對</button><button type="button" class="btn bad sm" data-act="wrong" data-uid="'+esc(q.uid)+'">又錯</button></div></div>';
+}
+function grpRow(key,sub,name,list,max,showSub){
+  var open=S.open.has(key);
+  var wsum=0;list.forEach(function(q){wsum+=q.w});
+  var h='<div class="grp'+(open?' open':'')+'"><button type="button" class="grp-h" data-act="toggle" data-key="'+esc(key)+'" aria-expanded="'+open+'">'
+    +'<span class="grp-name">'+(sub===name?'':'<span class="sub">'+esc(sub)+'</span>')+'<span class="nm">'+esc(name)+'</span></span>'
+    +'<span class="grp-n"><b>'+list.length+'</b><small> 題</small></span></button>'
+    +'<div class="bar"><i style="width:'+Math.max(4,Math.round(list.length/max*100))+'%"></i></div>';
+  if(open){h+='<div class="qlist">'+list.slice().sort(sortQ).map(function(q){return qRowReview(q,showSub)}).join('')+'</div>'}
+  return h+'</div>';
+}
+function volSeg(cur,att){
+  var all=[['全部','全部']].concat(VOLS.map(function(v){return [v[0],v[1]]}));
+  return '<div class="seg">'+all.map(function(v){return '<button type="button" class="'+(cur===v[0]?'on':'')+'" data-act="'+att+'" data-v="'+esc(v[0])+'">'+esc(v[1])+'</button>'}).join('')+'</div>';
+}
+
+/* ---------- review ---------- */
+function renderReview(){
+  var el=$('v-review');
+  if(!S.ready){el.innerHTML='<div class="empty">讀取資料中…</div>';return}
+  if(!S.flat.length){el.innerHTML=welcomeHTML();return}
+  var L=volList(), due=L.filter(function(q){return q.l==='W'});
+  var h=volSeg(S.vol,'vol');
+  
+  if(!due.length){h+='<section class="hero"><h1>'+(L.length?'都複習完了':'還沒有錯題')+'</h1><p class="mu">'+(L.length?'這裡的 '+L.length+' 題最近一次都答對。':'到「新增」放進這一卷的錯題。')+'</p></section>';el.innerHTML=h;return}
+  var unc=due.filter(function(q){return q.c===UNK&&!noCh(q.s)});
+  var cg=groupBy(due.filter(function(q){return q.c!==UNK||noCh(q.s)}),function(q){return q.s+'\u0001'+q.c});
+  var arr=[];cg.forEach(function(list,key){var p=key.split('\u0001');var w=0;list.forEach(function(q){w+=q.w});arr.push({s:p[0],c:p[1],list:list,w:w})});
+  arr.sort(function(a,b){return (b.list.length-a.list.length)||(b.w-a.w)});
+  var f=arr[0];
+  if(f)h+='<section class="hero"><div class="mu">先補這一章</div><h1 class="m">'+esc(chapLabel(f.s,f.c).replace(/（§.*）$/,''))+'</h1><p class="mu">'+(noCh(f.s)?'':esc(f.s)+'，')+f.list.length+' 題待複習</p><div class="btns"><button type="button" class="btn main bg" data-act="startrev" data-key="'+esc('c|'+f.s+'|'+f.c)+'">開始複習</button></div></section>';
+  else h+='<section class="hero"><h1>'+due.length+' 題待複習</h1></section>';
+  var maxN=arr.length?arr[0].list.length:1, shown=S.showAllChap?arr:arr.slice(0,10);
+  h+='<div class="sec"><div class="sec-h"><span>待複習的章節</span><span>'+arr.length+' 個</span></div>';
+  h+=shown.map(function(g){return grpRow('c|'+g.s+'|'+g.c,g.s,chapLabel(g.s,g.c),g.list,maxN,false)}).join('');
+  if(arr.length>10)h+='<button type="button" class="btn wide" data-act="morechap">'+(S.showAllChap?'只看前 10 個':'顯示全部 '+arr.length+' 個章節')+'</button>';
+  h+='</div>';
+  var ag=new Map();
+  due.forEach(function(q){var seen={};q.a.forEach(function(lb){if(seen[lb])return;seen[lb]=1;var key=q.s+'\u0001'+lb;if(!ag.has(key))ag.set(key,[]);ag.get(key).push(q)})});
+  var aa=[];ag.forEach(function(list,key){var p=key.split('\u0001');var w=0;list.forEach(function(q){w+=q.w});aa.push({s:p[0],lb:p[1],list:list,w:w})});
+  aa.sort(function(a,b){return (b.list.length-a.list.length)||(b.w-a.w)});
+  if(aa.length){
+    var maxA=aa[0].list.length, sa=S.showAllArt?aa.slice(0,40):aa.slice(0,8);
+    h+='<div class="sec"><div class="sec-h"><span>重點條文</span><span>待複習題數</span></div>';
+    h+=sa.map(function(g){return grpRow('a|'+g.s+'|'+g.lb,g.s,g.lb,g.list,maxA,true)}).join('');
+    if(aa.length>8)h+='<button type="button" class="btn wide" data-act="moreart">'+(S.showAllArt?'只看前 8 條':'顯示更多條文')+'</button>';
+    h+='<p class="hint">條文取自題目解析引用的法條，順帶提到的也會算進去。</p></div>';
+  }
+  if(unc.length)h+='<p class="hint" style="margin-top:20px">另有 '+unc.length+' 題尚未分章節，<button type="button" class="btn link" data-act="golist" data-c="'+esc(UNK)+'">到題目頁補上</button></p>';
+  el.innerHTML=h;
+}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  var el=$('v-stats');
+  if(!S.ready){el.innerHTML='<div class="empty">讀取資料中…</div>';return}
+  var cnt={};S.flat.forEach(function(q){cnt[q.s]=(cnt[q.s]||0)+1});
+  if(S.mode!=='year'&&S.mode!=='all'&&(!S.ss||S.ss==='全部')){var best='',bn=-1;SUBJ.forEach(function(s){if((cnt[s]||0)>bn){bn=cnt[s]||0;best=s}});S.ss=best}
+  if(!S.ss)S.ss='全部';
+  var h='<div><div class="seg">'
+   +[['all','總覽'],['chap','章節'],['art','條文'],['year','年度']].map(function(m){return '<button type="button" class="'+(S.mode===m[0]?'on':'')+'" data-act="mode" data-v="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div></div>';
+  if(S.mode==='all'){
+    var T=stat(S.flat);
+    if(!T.n){el.innerHTML=h+'<section class="hero"><h1>還沒有紀錄</h1><p class="mu">先到「新增」放進錯題。</p></section>';return}
+    h+='<section class="hero"><h1>'+T.due+' 題待複習</h1><p class="mu">共 '+T.n+' 題，作答 '+T.at+' 次，答對率 '+pct(T.acc)+'</p></section>';
+    var orow=function(name,st,cls){return '<div class="tr'+(cls||'')+'"><span class="nm">'+esc(name)+'</span><span>'+st.n+'</span><span class="due">'+st.due+'</span><span>'+st.at+'</span><span class="'+accCls(st.acc)+'">'+pct(st.acc)+'</span></div>'};
+    h+='<div class="tbl" style="margin-top:6px"><div class="tr th"><span>卷別／科目</span><span>題</span><span>待</span><span>作答</span><span>答對率</span></div>';
+    VOLS.forEach(function(v){
+      var vl=S.flat.filter(function(q){return q.j===v[0]}); if(!vl.length)return;
+      h+=orow(v[0],stat(vl),' tot');
+      v[2].forEach(function(s){var sl=vl.filter(function(q){return q.s===s}); if(sl.length)h+=orow('　'+s,stat(sl))});
+    });
+    h+='</div><p class="hint" style="margin-top:14px">看章節、條文或年度細項，請切到上方對應分頁。答對率只計入你記錄過的題目。</p>';
+    el.innerHTML=h;return;
+  }
+  var opts=(S.mode==='year'?['全部']:[]).concat(SUBJ);
+  h+='<div class="chips" style="margin-top:14px">'+opts.map(function(s){var n=s==='全部'?S.flat.length:(cnt[s]||0);return '<button type="button" class="chip'+(S.ss===s?' on':'')+'" data-act="ssub" data-v="'+esc(s)+'">'+esc(s)+'<small>'+n+'</small></button>'}).join('')+'</div>';
+  var L=S.ss==='全部'?S.flat:S.flat.filter(function(q){return q.s===S.ss});
+  var tot=stat(L);
+  h+='<section class="hero"><h1>'+tot.due+' 題待複習</h1><p class="mu">共 '+tot.n+' 題，作答 '+tot.at+' 次，答對率 '+pct(tot.acc)+'</p></section>';
+  var head=function(first){return '<div class="tr th"><span>'+first+'</span><span>題</span><span>待</span><span>作答</span><span>答對率</span></div>'};
+  var row=function(name,sub,st,extra){return '<div class="tr'+(extra||'')+'"><span class="nm">'+esc(name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span>'+st.n+'</span><span class="due">'+st.due+'</span><span>'+st.at+'</span><span class="'+accCls(st.acc)+'">'+pct(st.acc)+'</span></div>'};
+  if(!L.length){h+='<div class="empty">這個科目還沒有紀錄。</div>'}
+  else if(S.mode==='chap'){
+    var g=groupBy(L,function(q){return q.c}),rows=[];
+    g.forEach(function(list,c){rows.push({c:c,st:stat(list)})});
+    rows.sort(function(a,b){return (b.st.due-a.st.due)||(b.st.n-a.st.n)});
+    h+='<div class="tbl" style="margin-top:6px">'+head('章節')+rows.map(function(r){return row(chapLabel(S.ss,r.c),'',r.st)}).join('')+row('合計','',tot,' tot')+'</div>';
+  } else if(S.mode==='art'){
+    var ag=new Map();L.forEach(function(q){var seen={};q.a.forEach(function(lb){if(seen[lb])return;seen[lb]=1;if(!ag.has(lb))ag.set(lb,[]);ag.get(lb).push(q)})});
+    var ar=[];ag.forEach(function(list,lb){var ch={};list.forEach(function(q){ch[q.c]=(ch[q.c]||0)+1});var top='',tn=0;Object.keys(ch).forEach(function(c){if(ch[c]>tn){tn=ch[c];top=c}});ar.push({lb:lb,ch:top,st:stat(list)})});
+    ar.sort(function(a,b){return (b.st.due-a.st.due)||(b.st.n-a.st.n)});
+    if(!ar.length)h+='<div class="empty">這個科目的題目還沒有條文紀錄。</div>';
+    else h+='<div class="tbl" style="margin-top:6px">'+head('條文')+ar.slice(0,60).map(function(r){return row(r.lb,noCh(S.ss)?'':chapLabel(S.ss,r.ch),r.st)}).join('')+'</div><p class="hint">最多顯示前 60 條。條文取自題目解析，順帶提到的也會算進去。</p>';
+  } else {
+    var yg=groupBy(L,function(q){return q.y}),yr=[];
+    yg.forEach(function(list,y){yr.push({y:y,st:stat(list)})});
+    yr.sort(function(a,b){return b.y-a.y});
+    h+='<div class="tbl" style="margin-top:6px">'+head('年度')+yr.map(function(r){return row(r.y+' 年','',r.st)}).join('')+row('合計','',tot,' tot')+'</div>';
+  }
+  h+='<p class="hint" style="margin-top:14px">答對率＝（作答次數－答錯次數）÷ 作答次數，只計入你記錄過的題目。從沒答錯、沒被記錄的題不在內，所以會比實際低。</p>';
+  el.innerHTML=h;
+}
+
+/* ---------- list ---------- */
+function filtered(){
+  var f=S.lf,qs=f.q.trim().toLowerCase();
+  return S.flat.filter(function(q){
+    if(f.sub&&q.s!==f.sub)return false;
+    if(f.st==='due'&&q.l!=='W')return false;
+    if(f.st==='done'&&q.l==='W')return false;
+    if(f.st==='unc'&&(q.c!==UNK||noCh(q.s)))return false;
+    if(f.chap&&q.c!==f.chap)return false;
+    if(f.year&&String(q.y)!==f.year)return false;
+    if(qs){var hit=String(q.k).toLowerCase()===qs||q.a.some(function(a){return a.toLowerCase().indexOf(qs)>=0})||(String(q.y)+'年第'+q.k+'題').indexOf(qs)>=0;if(!hit)return false}
+    return true;
+  }).sort(function(a,b){return (b.y-a.y)||(SUBJ.indexOf(a.s)-SUBJ.indexOf(b.s))||(numOf(a.k)-numOf(b.k))});
+}
+function chapOptions(s,cur){
+  var list=(CHS[s]||[]).slice(); if(cur&&list.indexOf(cur)<0)list.push(cur);
+  return list.map(function(c){return '<option value="'+esc(c)+'"'+(c===cur?' selected':'')+'>'+esc(chapLabel(s,c)==='未分章節'?'（未分章節）':c)+'</option>'}).join('');
+}
+function renderList(){
+  var el=$('list-body');
+  if(!S.ready){el.innerHTML='<div class="empty">讀取資料中…</div>';return}
+  var L=filtered(), more=S.lf.more, shown=L.slice(0,more);
+  var h='<p class="hint" style="margin:12px 0 0">'+L.length+' 題符合</p>';
+  h+=shown.map(function(q){
+    var open=S.openQ===q.uid;
+    var r='<div><button type="button" class="qrow-h" data-act="openq" data-uid="'+esc(q.uid)+'" aria-expanded="'+open+'">'
+      +'<span class="qi"><b>'+esc(qLabel(q))+'</b><span class="tag '+(q.l==='W'?'due">待複習':'done">已掌握')+'</span><small>'+esc(q.s+(noCh(q.s)?'':' · '+chapLabel(q.s,q.c)))+'</small></span>'
+      +'<span class="qs">作答 '+q.at+' · 錯 '+q.w+'</span></button>';
+    if(open){
+      r+='<div class="qd"><div class="act"><button type="button" class="btn ok" data-act="right" data-uid="'+esc(q.uid)+'">答對</button><button type="button" class="btn bad" data-act="wrong" data-uid="'+esc(q.uid)+'">又錯</button></div>';
+      if(!noCh(q.s))r+='<label class="lb" for="ed-c">章節</label><select class="in" id="ed-c" data-edit="chap" data-uid="'+esc(q.uid)+'">'+chapOptions(q.s,q.c)+'</select>';
+      r+='<label class="lb" for="ed-a">條文（用逗號隔開）</label><input class="in" id="ed-a" type="text" data-edit="arts" data-uid="'+esc(q.uid)+'" value="'+esc(q.a.join('，'))+'">';
+      r+='<p class="meta">最近更新 '+esc(q.u||'—')+(q.site!=null?'　·　匯入時網站答對率 '+esc(q.site)+'%':'')+'</p>';
+      r+='<button type="button" class="btn danger sm" data-act="del" data-uid="'+esc(q.uid)+'">'+(S.confirmDel===q.uid?'再按一次確定刪除':'刪除這題')+'</button></div>';
+    }
+    return r+'</div>';
+  }).join('');
+  if(!L.length)h+='<div class="empty">沒有符合的題目。</div>';
+  if(L.length>more)h+='<button type="button" class="btn wide" data-act="morelist">再顯示 60 題（還有 '+(L.length-more)+' 題）</button>';
+  el.innerHTML=h;
+}
+function refreshListFilters(){
+  var sub=$('lf-sub'), cur=S.lf.sub;
+  sub.innerHTML='<option value="">全部科目</option>'+SUBJ.map(function(s){return '<option value="'+esc(s)+'"'+(s===cur?' selected':'')+'>'+esc(s)+'</option>'}).join('');
+  var ys=[];S.flat.forEach(function(q){if(ys.indexOf(q.y)<0)ys.push(q.y)});ys.sort(function(a,b){return b-a});
+  $('lf-year').innerHTML='<option value="">全部年度</option>'+ys.map(function(y){return '<option value="'+y+'"'+(String(y)===S.lf.year?' selected':'')+'>'+y+' 年</option>'}).join('');
+  var cs=$('lf-chap');
+  if(cur&&!noCh(cur)){cs.hidden=false;var opts=(CHS[cur]||[]).map(function(c){return '<option value="'+esc(c)+'"'+(c===S.lf.chap?' selected':'')+'>'+esc(c===UNK?'（未分章節）':c)+'</option>'}).join('');cs.innerHTML='<option value="">全部章節</option>'+opts}
+  else{cs.hidden=true;cs.innerHTML='';S.lf.chap=''}
+  $('lf-st').value=S.lf.st;
+}
+
+/* ---------- add form ---------- */
+function curSubj(){return S.add.sub}
+function buildAddTop(){
+  $('a-vols').innerHTML=VOLS.map(function(v){return '<button type="button" class="'+(S.add.vol===v[0]?'on':'')+'" data-act="avol" data-v="'+esc(v[0])+'">'+esc(v[1])+'</button>'}).join('');
+  var vol=VOLS.filter(function(v){return v[0]===S.add.vol})[0];
+  $('a-subs').innerHTML=vol[2].map(function(s){return '<button type="button" class="chip'+(S.add.sub===s?' on':'')+'" data-act="asub" data-v="'+esc(s)+'">'+esc(s)+'</button>'}).join('');
+}
+function buildAddChap(){
+  var s=S.add.sub, sel=$('a-chap');
+  if(noCh(s)){$('a-chwrap').hidden=true;sel.innerHTML='';return}
+  $('a-chwrap').hidden=false;
+  sel.innerHTML='<option value="">（先不分章節）</option>'+(CHS[s]||[]).filter(function(c){return c!==UNK}).map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join('');
+  S.add.manual=false;$('a-auto').textContent='';
+}
+function parseArts(s,text){
+  var toks=text.split(/[,，、;；\s]+/).filter(Boolean),out=[];
+  toks.forEach(function(t){
+    var m=/^(?:§|第)?(\d+)(?:\s*(?:[-之]\s*(\d+)))?條?$/.exec(t);
+    if(m&&RANGES[s]){var lb='§'+m[1]+(m[2]?'-'+m[2]:'');if(s==='憲法')lb='憲法'+lb;out.push(lb)}
+    else out.push(t);
+  });
+  return out;
+}
+function chapterFor(s,text){
+  var rg=RANGES[s]; if(!rg)return '';
+  var t=text.split(/[,，、;；\s]+/).filter(Boolean)[0]; if(!t)return '';
+  var m=/^(?:§|第)?(\d+)(?:\s*(?:[-之]\s*(\d+)))?條?$/.exec(t); if(!m)return '';
+  var v=parseInt(m[1],10)+(m[2]?parseInt(m[2],10)/100:0);
+  for(var i=0;i<rg.length;i++){if(v>=rg[i][0]&&v<=rg[i][1])return rg[i][2]}
+  return '';
+}
+function findExisting(){
+  var y=parseInt($('a-year').value,10), n=parseInt($('a-qno').value,10);
+  if(!y||!n)return null;
+  var id=y+'_'+CODE[S.add.sub], d=S.sets.get(id); if(!d||!d.q||!d.q[String(n)])return null;
+  var e=d.q[String(n)];
+  return {id:id,k:String(n),e:e,y:y,s:S.add.sub,j:volOf(S.add.sub),at:e.at||0,w:e.w||0,l:e.l||'W'};
+}
+function updateNote(){
+  var ex=findExisting(), el=$('a-note');
+  if(!ex){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent='已有紀錄：作答 '+ex.at+' 次、答錯 '+ex.w+' 次，最近一次'+(ex.l==='W'?'答錯':'答對')+'。再按一次會累加。';
+  if(!S.add.manual&&!noCh(S.add.sub)&&!$('a-chap').value&&ex.e.c&&ex.e.c!==UNK)$('a-chap').value=ex.e.c;
+}
+function saveAdd(res){
+  if(!DB){toast('資料庫還沒連上，請稍後再試');return}
+  var s=S.add.sub, y=parseInt($('a-year').value,10), n=parseInt($('a-qno').value,10);
+  if(!y||y<80||y>150){toast('請輸入年度（民國，例如 114）');$('a-year').focus();return}
+  if(!n||n<1||n>200){toast('請輸入題號');$('a-qno').focus();return}
+  var chap=noCh(s)?(CHS[s][0]||UNK):($('a-chap').value||UNK);
+  var arts=parseArts(s,$('a-art').value);
+  var id=y+'_'+CODE[s], k=String(n), ex=findExisting(), entry, prev=null;
+  if(ex){prev=ex.e;entry=Object.assign({},ex.e,{c:(!noCh(s)&&$('a-chap').value)?chap:(ex.e.c||chap),a:arts.length?arts:(ex.e.a||[]),at:ex.at+1,w:ex.w+(res==='wrong'?1:0),l:res==='wrong'?'W':'R',u:today(),m:1})}
+  else entry={c:chap,a:arts,at:1,w:res==='wrong'?1:0,l:res==='wrong'?'W':'R',u:today(),m:1};
+  lsSet('qb.sub',s);lsSet('qb.year',String(y));
+  $('a-wrong').disabled=true;$('a-right').disabled=true;
+  var meta={y:y,s:s,j:volOf(s)};
+  writeEntry(id,k,entry,meta).then(function(){
+    toast((res==='wrong'?'已記錄「錯」· ':'已記錄「對」· ')+s+' '+y+'年第'+n+'題'+(ex?'（作答 '+entry.at+' 次）':'（新增）'),function(){(prev?writeEntry(id,k,prev,meta):removeEntry(id,k)).catch(fail)});
+    $('a-qno').value='';$('a-art').value='';S.add.manual=false;$('a-auto').textContent='';
+    if(!noCh(s))$('a-chap').value='';
+    $('a-note').hidden=true;$('a-qno').focus();
+  }).catch(fail).then(function(){$('a-wrong').disabled=false;$('a-right').disabled=false});
+}
+
+/* ---------- 網站匯出檔：解析與自動分類 ---------- */
+var LAWN={'民法':'民法|民§','民事訴訟法':'民事訴訟法|民訴法|民訴§|民訴','刑法':'刑法|刑§','刑事訴訟法':'刑事訴訟法|刑訴法|刑訴§|刑訴','公司法':'公司法|公§','保險法':'保險法|保§','票據法':'票據法|票§','證券交易法':'證券交易法|證交法|證§','強制執行法':'強制執行法|強執法|強§'};
+var PUBCH={'行政程序法':'行政程序法','行政罰法':'行政罰法','行政訴訟法':'行政訴訟法','訴願法':'訴願法','國家賠償法':'國家賠償法・損失補償','行政執行法':'行政執行法','地方制度法':'地方制度法','公務員懲戒法':'公務員法（懲戒・任用・保障）','個人資料保護法':'資訊・個資相關法規','政府資訊公開法':'資訊・個資相關法規'};
+var PUBALL=Object.keys(RULES.LA).concat(['民法','刑法','民事訴訟法','刑事訴訟法','憲法','公司法','行政院組織法','法院組織法','少年事件處理法']).sort(function(a,b){return b.length-a.length}).join('|');
+function textOf(el){var w=document.createTreeWalker(el,4),o=[],n;while((n=w.nextNode())){var s=n.nodeValue.trim();if(s)o.push(s)}return o.join(' ')}
+function hash(s){ /* MD5，用來辨認沒有題號的題目 */
+  var b=unescape(encodeURIComponent(s)),n=b.length,w=[],i,j,K=[],R=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21],h=[0x67452301,0xefcdab89|0,0x98badcfe|0,0x10325476];
+  for(i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0;
+  for(i=0;i<n;i++)w[i>>2]|=b.charCodeAt(i)<<(i%4*8);
+  w[n>>2]|=0x80<<(n%4*8);var L=((n+8>>6)+1)*16;w[L-2]=n*8;w[L-1]=0;
+  for(i=0;i<L;i+=16){var a=h[0],c=h[1],d=h[2],e=h[3];
+    for(j=0;j<64;j++){var q=j>>4,f=q===0?(c&d|~c&e):q===1?(e&c|~e&d):q===2?(c^d^e):(d^(c|~e)),g=q===0?j:q===1?(5*j+1)%16:q===2?(3*j+5)%16:7*j%16,x=(a+f+K[j]+(w[i+g]|0))|0,r=R[q*4+j%4];
+      a=e;e=d;d=c;c=(c+(x<<r|x>>>32-r))|0}
+    h[0]=h[0]+a|0;h[1]=h[1]+c|0;h[2]=h[2]+d|0;h[3]=h[3]+e|0}
+  return h.map(function(v){for(var o='',k=0;k<4;k++)o+=('0'+(v>>>k*8&255).toString(16)).slice(-2);return o}).join('');
+}
+function count(re,s){var m=s.match(new RegExp(re,'g'));return m?m.length:0}
+function top(v){var b='',n=0;Object.keys(v).forEach(function(k){if(v[k]>n){n=v[k];b=k}});return b}
+function rangeCh(s,v){var r=RANGES[s]||[];for(var i=0;i<r.length;i++)if(v>=r[i][0]&&v<=r[i][1])return r[i][2];return ''}
+function artLab(n,s){return '§'+n+(s?'-'+s:'')}
+function subjByNo(vol,y,n){
+  if(vol==='民事卷')return (y<=102||n<=50)?'民法':'民事訴訟法';
+  if(vol==='刑事卷')return n<=35?'刑法':n<=60?'刑事訴訟法':'法律倫理';
+  if(vol==='商事卷')return n<=15?'公司法':n<=25?'保險法':n<=35?'票據法':n<=45?'證券交易法':n<=55?'強制執行法':'法學英文';
+  return '';
+}
+function subjByText(vol,s,full){
+  if(vol==='民事卷')return /起訴|訴訟|判決|法院|上訴|當事人|訴之|原告|被告/.test(s)&&!/契約|所有權|繼承/.test(s)?'民事訴訟法':'民法';
+  if(vol==='刑事卷'){if(/律師|法官|檢察官|倫理|懲戒/.test(s))return '法律倫理';return /偵查|起訴|羈押|搜索|扣押|證據|上訴|再審|自訴|審判|被告|告訴|傳聞|拘提|逮捕/.test(s)?'刑事訴訟法':'刑法'}
+  if((s.match(/[A-Za-z]/g)||[]).length>s.length*0.5)return '法學英文';
+  var v={},kw={'公司法':'公司|股東|董事','保險法':'保險|要保人|被保','票據法':'支票|本票|匯票|票據|背書','證券交易法':'證券|內線|上市|上櫃|公開收購','強制執行法':'強制執行|執行法院|查封|拍賣|執行名義'};
+  Object.keys(kw).forEach(function(l){v[l]=count(LAWN[l],full)*3+count(kw[l],s)*(l==='公司法'?1:2)});
+  return top(v)||'公司法';
+}
+function classify(it){
+  var s=it.s,votes={},arts=[],m,last=null,add=function(c,pos){if(c)votes[c]=(votes[c]||0)+(pos<it.cut?3:1)};
+  if(noCh(s)){it.c=CHS[s][0];it.a=[];return}
+  if(LAWN[s]){
+    var own=new RegExp('^(?:'+LAWN[s]+')$'),re=new RegExp('('+RULES.NAMES.join('|')+')|第\\s*(\\d+)\\s*條(?:\\s*之\\s*(\\d+))?|§\\s*(\\d+)(?:\\s*[-之]\\s*(\\d+))?','g'),vals={};
+    while((m=re.exec(it.full))){
+      if(m[1]){last=own.test(m[1])?s:'x';continue}
+      var n=+(m[2]||m[4]),b=+(m[3]||m[5]||0),v=n+b/100;
+      if(!n||(last&&last!==s)||v>RULES.MAX[s])continue;
+      var c=rangeCh(s,v);if(!c)continue;add(c,m.index);vals[v]=artLab(n,b);
+    }
+    arts=Object.keys(vals).map(Number).sort(function(a,b){return a-b}).map(function(v){return vals[v]});
+    it.c=top(votes);
+    if(!it.c)(RULES.KW[s]||[]).some(function(k){if(k[1].some(function(w){return it.stem.indexOf(w)>=0})){it.c=k[0];return true}});
+  }else{
+    if(s!=='國際公法'){
+      var rp=new RegExp('('+PUBALL+')\\s*(?:\\(.*?\\))?|第\\s*(\\d+)\\s*條(?:\\s*之\\s*(\\d+))?','g');
+      while((m=rp.exec(it.full))){
+        if(m[1]){last=m[1];continue}
+        if(!last)continue;
+        var ln=+m[2],lb=+(m[3]||0),lab='',ch='';
+        if(s==='憲法'){
+          if(last==='憲法'){ch=rangeCh(s,ln);if(ch)lab='憲法§'+ln}
+          else if(last==='憲法增修條文'){lab='增修§'+ln;ch='憲法增修條文・修憲'}
+          else if(last==='憲法訴訟法'){lab='憲訴§'+ln;ch='司法・憲法訴訟（§77–82、憲訴法）'}
+        }else if(s==='行政法'&&PUBCH[last]){lab=RULES.LA[last]+artLab(ln,lb);ch=PUBCH[last]}
+        else if(s==='國際私法'&&last==='涉外民事法律適用法')lab='涉民'+artLab(ln,lb);
+        if(lab&&arts.indexOf(lab)<0)arts.push(lab);
+        add(ch,m.index);
+      }
+    }
+    it.c=top(votes);
+    if(!it.c){var bs=0;(RULES.PK[s]||[]).forEach(function(k){var sc=count(k[1],it.stem)*3+count(k[1],it.clean)*0.3;if(sc>bs){bs=sc;it.c=k[0]}})}
+  }
+  it.c=it.c||UNK;it.a=arts;
+}
+function parseExport(html){
+  var doc=new DOMParser().parseFromString(html,'text/html'),rows=doc.querySelectorAll('div.item-row'),items=[],skip=0,pub={};
+  Array.prototype.forEach.call(rows,function(r){
+    var t=textOf(r),p=/答對\s*(\d+)\s*%/.exec(t.slice(0,80)),g=/【\s*((\d+)年[^】]*#(\d+))\s*】/.exec(t);
+    var vol=!g||!/律師|司法官/.test(g[1])?'':/憲法/.test(g[1])?'公法卷':/刑法/.test(g[1])?'刑事卷':/公司法/.test(g[1])?'商事卷':/民法/.test(g[1])?'民事卷':'';
+    if(!p||!vol){skip++;return}
+    var b=r.querySelector('.item-body b'),stem=b?textOf(b):'',q=/^\s*(\d+)/.exec(stem),n=q?+q[1]:0;
+    items.push({y:+g[2],pid:+g[3],j:vol,n:n>0&&n<=80?n:0,pct:+p[1],stem:stem,full:t,cut:g.index,clean:t.replace(g[0],'')});
+  });
+  items.forEach(function(it){
+    it.k=it.n?String(it.n):'x'+hash(it.stem.slice(0,40)).slice(0,6);
+    if(it.j!=='公法卷'||(it.n&&it.y>=107)){it.s=(it.n&&byRange(it.j,it.y,it.n))||subjByText(it.j,it.stem,it.full);return}
+    var v={};Object.keys(RULES.PS).forEach(function(s){v[s]=count(RULES.PS[s],it.clean)*(s==='國際私法'?3:1)});
+    it.s=top(v);(pub[it.pid]=pub[it.pid]||[]).push(it);
+  });
+  Object.keys(pub).forEach(function(p){var L=pub[p].sort(function(a,b){return (a.n||999)-(b.n||999)});
+    L.forEach(function(it,i){if(!it.s)it.s=(L[i-1]&&L[i-1].s)||(L[i+1]&&L[i+1].s)||'行政法'})});
+  items.forEach(classify);
+  return {items:items,skip:skip,rows:rows.length};
+}
+function pidOf(q){return q.e.p||0}
+function findQ(y,vol,k,pid){
+  var L=S.flat.filter(function(q){return q.y===y&&q.j===vol&&String(q.k).replace(/^(\d+)b+$/,'$1')===String(k)});
+  if(!pid)return L[0]||null;
+  return L.filter(function(q){return pidOf(q)===pid})[0]||L.filter(function(q){return !pidOf(q)})[0]||null;
+}
+function buildPlan(items){
+  var P={docs:{},add:0,addBy:{},known:0,chap:0,right:0,wrong:0},seen={};
+  var put=function(id,k,e,meta){(P.docs[id]=P.docs[id]||{meta:meta,q:{}}).q[k]=e};
+  items.forEach(function(it){
+    var key=it.pid+'-'+it.k;if(seen[key])return;seen[key]=1;
+    var q=findQ(it.y,it.j,it.k,it.pid);
+    if(!q){
+      var id=it.y+'_'+CODE[it.s],k=it.k,cur=(S.sets.get(id)||{}).q||{};
+      while(cur[k]||(P.docs[id]&&P.docs[id].q[k]))k+='b';
+      put(id,k,{c:it.c,a:it.a,at:1,w:1,l:'W',u:today(),site:it.pct,p:it.pid,iu:today(),m:0},{y:it.y,s:it.s,j:it.j});
+      P.add++;P.addBy[it.s]=(P.addBy[it.s]||0)+1;return;
+    }
+    P.known++;
+    var e=q.e,hand=e.m||e.site==null||(!e.iu&&(e.u||'')>'2026-12-07'),n={},ch=false;
+    if(q.s===it.s&&q.c===UNK&&it.c!==UNK){n.c=it.c;P.chap++;ch=true}
+    if(q.s===it.s&&!q.a.length&&it.a.length){n.a=it.a;ch=true}
+    if(e.site!==it.pct||e.m){
+      ch=true;
+      if(!hand&&it.pct>e.site){n.at=q.at+1;n.l='R';n.u=today();P.right++}
+      else if(!hand&&it.pct<e.site){n.at=q.at+1;n.w=q.w+1;n.l='W';n.u=today();P.wrong++}
+    }
+    if(ch||!e.p)put(q.id,q.k,Object.assign({},e,n,{site:it.pct,p:it.pid,iu:today(),m:0}),{y:q.y,s:q.s,j:q.j});
+  });
+  return P;
+}
+function writeDocs(docs){
+  var ids=Object.keys(docs),prev={};
+  ids.forEach(function(id){var d=S.sets.get(id);prev[id]=d?JSON.parse(JSON.stringify(d)):null});
+  return Promise.all(ids.map(function(id){return enqueue(id,function(){
+    var ref=DB.collection('sets').doc(id),d=docs[id];
+    return ref.get().then(function(sn){return sn.exists?ref.update({q:d.q}):ref.set({y:d.meta.y,s:d.meta.s,j:d.meta.j,q:d.q})});
+  })})).then(function(){return function(){return Promise.all(ids.map(function(id){return enqueue(id,function(){var ref=DB.collection('sets').doc(id);return prev[id]?ref.set(prev[id]):ref.delete()})}))}});
+}
+/* ---------- 歡迎頁與說明 ---------- */
+var INST=false;try{INST=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+var HOSTED=!!window.claude,ICON=document.querySelector('#sp img').src;
+function row(b,t){return '<div><b>'+b+'</b><span>'+t+'</span></div>'}
+function welcomeHTML(){
+  return '<div class="wel"><div><img src="'+ICON+'" alt=""><h1>國考錯題本</h1><p>給司律第一試考生。<br>錯題自動分科目、章節和條文。</p><div class="wkp">'
+    +(INST||HOSTED?'':row('先安裝','iPhone 用 Safari 按「分享」→「加入主畫面」；Android 用 Chrome 按選單 →「加到主畫面」。再從桌面打開。'))
+    +row('匯入','在阿摩把「常錯」題目匯出成 .html 檔，選檔就好。')+row('手動','選卷別和年度，點錯的題號。')+'</div></div>'
+    +'<div><button type="button" class="btn main wide" data-act="goadd" data-v="file">匯入錯題</button><button type="button" class="btn gh" data-act="goadd" data-v="grid">手動點題號</button><button type="button" class="btn tx" data-act="bkimp">我有備份檔，直接還原</button><p class="mu ct">不用註冊帳號。紀錄只存在你這台裝置，別人看不到。</p></div></div>';
+}
+function guideHTML(){
+  return '<div class="nvb"><button type="button" class="btn tx" data-act="gback">關閉</button></div><section class="hero"><h1>怎麼用</h1></section>'
+    +'<div class="wkp">'+row('匯入','在阿摩把「常錯」題目匯出成 .html 檔，到「新增」選檔。每次匯出整份就好，不會重複。')+row('手動','到「新增」選卷別和年度，點錯的題號，再按存入。')+row('複習','錯最多的章節排最前面。重做後按「答對」或「又錯」。')
+    +(HOSTED?'':row('主畫面','iPhone 用 Safari 按「分享」→「加入主畫面」；Android 用 Chrome 按選單 →「加到主畫面」。從桌面打開再記，和瀏覽器裡的紀錄是分開的。'))+'</div>'
+    +'<div class="sec"><div class="sec-h"><span>備份</span></div><p class="mu">紀錄只存在這台裝置，別人看不到。換手機前先備份。</p><div class="btns">'
+    +(HOSTED?'':'<button type="button" class="btn main" data-act="bkexp">備份我的紀錄</button>')+'<button type="button" class="btn" data-act="bkimp">從備份還原</button></div><button type="button" class="btn danger" data-act="wipe" style="margin-top:8px">清空資料</button></div>';
+}
+function openGuide(){$('v-guide').innerHTML=guideHTML();$('v-guide').hidden=false;$('main').hidden=true;window.scrollTo(0,0)}
+function closeGuide(){$('v-guide').hidden=true;$('main').hidden=false}
+/* ---------- 點題號（畫卡式）---------- */
+var NQ={'公法卷':75,'刑事卷':75,'民事卷':80,'商事卷':70};
+function byRange(vol,y,n){
+  if(vol==='公法卷')return y>=107?(n<=20?'憲法':n<=56?'行政法':n<=65?'國際公法':'國際私法'):'';
+  if(vol==='商事卷'&&y<=102)return '';
+  return subjByNo(vol,y,n);
+}
+function guessSub(vol,y,n){
+  var r=byRange(vol,y,n);if(r)return r;
+  var v={};S.flat.forEach(function(q){if(q.j!==vol)return;var d=Math.abs(numOf(q.k)-n);if(d<=4&&q.y<=(vol==='公法卷'?106:102))v[q.s]=(v[q.s]||0)+(q.y===y?3:1)/(1+d)});
+  return top(v)||VOLS.filter(function(x){return x[0]===vol})[0][2][0];
+}
+var G={vol:'公法卷',y:115,pick:{}};
+try{var g0=JSON.parse(lsGet('qb.grid')||'null');if(g0&&NQ[g0.vol]&&g0.y&&g0.pick)G=g0;else{G.vol=volOf(lsGet('qb.sub'))||G.vol;G.y=parseInt(lsGet('qb.year'),10)||G.y}}catch(e){}
+function gSave(){lsSet('qb.grid',JSON.stringify(G))}
+function gKeys(){return Object.keys(G.pick).map(Number).sort(function(a,b){return a-b})}
+function gSub(n){var p=G.pick[n],q=findQ(G.y,G.vol,n,0);return (p&&p.s)||(q&&q.s)||guessSub(G.vol,G.y,n)}
+function renderGrid(){
+  $('g-vols').innerHTML=VOLS.map(function(v){return '<button type="button" class="'+(G.vol===v[0]?'on':'')+'" data-act="gvol" data-v="'+esc(v[0])+'">'+esc(v[1])+'</button>'}).join('');
+  $('g-year').textContent=G.y+' 年';
+  var have={};S.flat.forEach(function(q){if(q.y===G.y&&q.j===G.vol)have[q.k]=1});
+  var h='',cur=null;
+  for(var n=1;n<=NQ[G.vol];n++){
+    var s=byRange(G.vol,G.y,n);
+    if(s!==cur||n===1){h+=(n===1?'':'</div>')+(s?'<div class="gh">'+esc(s)+'</div>':'')+'<div class="gr">';cur=s}
+    h+='<button type="button" class="gb'+(have[n]?' has':'')+'" data-act="gpick" data-n="'+n+'">'+n+'</button>';
+  }
+  $('g-grid').innerHTML=h+'</div>';
+  gMarks();renderPicks();
+}
+function gMarks(){
+  var w=0,r=0;
+  Array.prototype.forEach.call(document.querySelectorAll('#g-grid .gb'),function(b){
+    var n=b.getAttribute('data-n'),p=G.pick[n];b.classList.toggle('w',!!p&&p.r==='W');b.classList.toggle('r',!!p&&p.r==='R');
+    b.setAttribute('aria-label','第'+n+'題'+(!p?'':p.r==='W'?'，錯':'，對'));
+  });
+  gKeys().forEach(function(n){G.pick[n].r==='W'?w++:r++});
+  $('g-bar').hidden=!(w+r);
+  $('g-sum').innerHTML='<b class="low">錯 '+w+'</b>　<b class="hi">對 '+r+'</b>';
+}
+function pickHint(n){
+  var p=G.pick[n],s=gSub(n),q=findQ(G.y,G.vol,n,0),c=chapterFor(s,p.a||'');
+  if(!c&&q&&q.c!==UNK)c=q.c;
+  return (q?'已有紀錄：作答 '+q.at+'、錯 '+q.w+(c?'　':''):'')+(noCh(s)?'':c||(q?'':'未填條文，先存成未分章節'));
+}
+function renderPicks(){
+  var vs=VOLS.filter(function(x){return x[0]===G.vol})[0][2];
+  $('g-picks').innerHTML=!gKeys().length?'':'<div class="sec-h" style="margin-top:24px"><span>補條文（可不填）</span></div>'+gKeys().map(function(n){
+    var p=G.pick[n],s=gSub(n),fixed=byRange(G.vol,G.y,n);
+    return '<div class="pk"><span class="pk-n '+(p.r==='W'?'low':'hi')+'">'+n+'</span><div class="pk-b">'
+      +(fixed?'':'<select class="in" data-gs="'+n+'" aria-label="第'+n+'題科目">'+vs.map(function(x){return '<option'+(x===s?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>')
+      +(noCh(s)?'':'<input class="in" data-ga="'+n+'" type="text" autocomplete="off" aria-label="第'+n+'題條文" placeholder="'+(RANGES[s]?'條號，例：767':'條文，例：行程§92')+'" value="'+esc(p.a||'')+'">')
+      +'<small id="ph-'+n+'">'+esc((fixed?s+'　':'')+pickHint(n))+'</small></div></div>';
+  }).join('');
+}
+var gBusy=false;
+function gSaveAll(){
+  var ks=gKeys();if(!ks.length||gBusy)return;
+  if(!DB||!S.ready){toast('資料還沒讀完，請稍等一下');return}
+  var docs={},w=0,r=0;
+  ks.forEach(function(n){
+    var p=G.pick[n],q=findQ(G.y,G.vol,n,0),s=q&&!p.s?q.s:gSub(n),bad=p.r==='W',a=parseArts(s,p.a||''),c=chapterFor(s,p.a||'');
+    if(q&&q.s!==s)q=null;
+    var id=q?q.id:G.y+'_'+CODE[s],k=q?q.k:String(n),e=q?q.e:{};
+    (docs[id]=docs[id]||{meta:{y:G.y,s:s,j:G.vol},q:{}}).q[k]=Object.assign({},e,{c:noCh(s)?CHS[s][0]:(c||e.c||UNK),a:a.length?a:(e.a||[]),at:(e.at||0)+1,w:(e.w||0)+(bad?1:0),l:bad?'W':'R',u:today(),m:1});
+    bad?w++:r++;
+  });
+  var old=G.pick,oy=G.y,ov=G.vol;gBusy=true;$('g-save').disabled=true;
+  writeDocs(docs).then(function(undo){
+    G.pick={};gSave();renderGrid();window.scrollTo(0,0);
+    toast('已存 '+ov.slice(0,2)+' '+oy+' 年：錯 '+w+'、對 '+r,function(){undo().then(function(){G={vol:ov,y:oy,pick:old};gSave();renderGrid()}).catch(fail)});
+  }).catch(fail).then(function(){gBusy=false;$('g-save').disabled=false});
+}
+/* ---------- 匯入 ---------- */
+var IM=null;
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsText(f)})}
+function doImport(files){
+  if(!S.ready||!DB){toast('資料還沒讀完，請稍等一下');return}
+  $('im-out').innerHTML='<p class="hint">讀取中…</p>';
+  Promise.all(Array.prototype.map.call(files,readFile)).then(function(tx){
+    var items=[],skip=0,rows=0;tx.forEach(function(t){var x=parseExport(t);items=items.concat(x.items);skip+=x.skip;rows+=x.rows});
+    if(!rows){$('im-out').innerHTML='<div class="status warn">這個檔案裡沒有題目。請選網站「常錯匯出」下載的 .html 檔。</div>';return}
+    IM=buildPlan(items);
+    var nDoc=Object.keys(IM.docs).length,L=function(a,b,c){return '<div class="il"><span>'+a+(c?'<small>'+esc(c)+'</small>':'')+'</span><b>'+b+'</b></div>'};
+    $('im-out').innerHTML='<div class="sec"><div class="sec-h"><span>讀到 '+items.length+' 題，存入前先看一下</span></div>'
+      +L('新增錯題',IM.add,SUBJ.filter(function(s){return IM.addBy[s]}).map(function(s){return s+' '+IM.addBy[s]}).join('、'))
+      +(IM.known?L('舊題又答錯',IM.wrong,'網站答對率比上次低')
+      +L('舊題這次答對',IM.right,'網站答對率比上次高，會移到已掌握')
+      +L('補上章節',IM.chap,'原本未分章節的題目')
+      +L('沒有變化',IM.known-IM.wrong-IM.right,''):'')
+      +(skip?L('略過',skip,'不是律師一試的題目，或格式讀不出來'):'')
+      +(nDoc?'<button type="button" class="btn main wide" data-act="imok">存入錯題本</button>':'<p class="hint">沒有需要更新的內容。</p>')
+      +'<button type="button" class="btn wide" data-act="imno">'+(nDoc?'取消':'關閉')+'</button></div>';
+  }).catch(function(e){console.error(e);$('im-out').innerHTML='<div class="status warn">檔案讀取失敗，請重新匯出一次再試。</div>'});
+}
+function imApply(){
+  var P=IM;if(!P)return;IM=null;
+  Array.prototype.forEach.call(document.querySelectorAll('#im-out button'),function(b){b.disabled=true});
+  writeDocs(P.docs).then(function(undo){
+    var o=$('im-out');o.innerHTML='<div class="note">已存入：新增 '+P.add+' 題、又答錯 '+P.wrong+' 題、答對 '+P.right+' 題。</div><button type="button" class="btn wide" id="im-undo">復原這次匯入</button>';
+    $('im-undo').addEventListener('click',function(){this.disabled=true;undo().then(function(){o.innerHTML='<div class="note">已復原，資料回到匯入前。</div>'}).catch(fail)});
+  }).catch(function(e){fail(e);$('im-out').innerHTML=''});
+}
+function setAddMode(m){
+  S.addMode=m;lsSet('qb.add',m);
+  ['grid','file','one'].forEach(function(x){$('ad-'+x).hidden=x!==m});
+  Array.prototype.forEach.call(document.querySelectorAll('#ad-seg button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===m)});
+  if(m==='grid')renderGrid();else if(m==='one')updateNote();
+}
+
+/* ---------- 資料存在這台裝置（localStorage）---------- */
+var LS_KEY='qb.data.v1', MEM=null, SAVE_OK=true;
+function migrate(o){ /* 107年起公法卷題號固定分段：舊備份裡分錯科目的題目移回正確科目 */
+  Object.keys(o).forEach(function(id){
+    var d=o[id];if(!d||!d.q||d.j!=='公法卷'||d.y<107)return;
+    Object.keys(d.q).forEach(function(k){
+      var n=parseInt(k,10),s=n?byRange('公法卷',d.y,n):'';if(!s||s===d.s)return;
+      var t=d.y+'_'+CODE[s];if(o[t]&&o[t].q&&o[t].q[k])return;
+      if(!o[t])o[t]={y:d.y,s:s,j:'公法卷',q:{}};
+      var e=d.q[k];if(CHS[s].indexOf(e.c)<0){e.c=UNK;e.a=[]}
+      o[t].q[k]=e;delete d.q[k];
+    });
+    if(!Object.keys(d.q).length)delete o[id];
+  });
+  return o;
+}
+function loadAll(){
+  var raw=null;try{raw=localStorage.getItem(LS_KEY)}catch(e){SAVE_OK=false}
+  if(raw){try{return JSON.parse(raw)}catch(e){}}
+  return MEM||{};
+}
+var STORE=migrate(loadAll());
+function persist(){MEM=STORE;try{localStorage.setItem(LS_KEY,JSON.stringify(STORE));SAVE_OK=true}catch(e){SAVE_OK=false}}
+persist();
+function saveWarn(){if(!SAVE_OK)showStatus('這個瀏覽器存不了資料，關掉就會不見。請關閉無痕模式再開一次。',true)}
+var listeners=[];
+function snapAll(){return {metadata:{fromCache:false},docs:Object.keys(STORE).map(function(id){var d=JSON.parse(JSON.stringify(STORE[id]));return {id:id,data:function(){return d}}})}}
+var queued=false;
+function notify(){if(queued)return;queued=true;setTimeout(function(){queued=false;persist();saveWarn();var s=snapAll();listeners.forEach(function(fn){fn(s)})},0)}
+function merge(a,b){Object.keys(b).forEach(function(k){var v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],v);else a[k]=JSON.parse(JSON.stringify(v))})}
+var LOCALDB={collection:function(){return {
+  onSnapshot:function(ok){listeners.push(ok);ok(snapAll());return function(){}},
+  doc:function(id){return {
+    get:function(){var d=STORE[id]&&JSON.parse(JSON.stringify(STORE[id]));return Promise.resolve({exists:!!d,data:function(){return d}})},
+    set:function(o){STORE[id]=JSON.parse(JSON.stringify(o));persist();notify();return Promise.resolve()},
+    update:function(o){if(!STORE[id])STORE[id]={};merge(STORE[id],o);persist();notify();return Promise.resolve()},
+    delete:function(){delete STORE[id];persist();notify();return Promise.resolve()}
+  }}
+}}};
+function exportData(){
+  if(!S.flat.length){toast('還沒有紀錄可以備份');return}
+  try{var bf=new File([JSON.stringify(STORE)],'錯題本備份_'+today()+'.json',{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[bf]})){navigator.share({files:[bf]}).catch(function(e){if(!e||e.name!=='AbortError')saveFile()});return}}catch(e){}
+  saveFile();
+}
+function saveFile(){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(STORE)],{type:'application/json'}));
+  a.download='錯題本備份_'+today()+'.json';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function importData(file){
+  var r=new FileReader();
+  r.onload=function(){try{
+    var o=JSON.parse(r.result),ids=Object.keys(o),n=0;
+    if(!ids.length||!ids.every(function(k){return o[k]&&typeof o[k].q==='object'&&CHS[o[k].s]}))throw new Error('bad');
+    var old=STORE;STORE=migrate(o);persist();notify();Object.keys(STORE).forEach(function(k){n+=Object.keys(STORE[k].q).length});
+    go('review');toast('已還原 '+n+' 題',function(){STORE=old;persist();notify()});
+  }catch(e){toast('讀不到備份。請選「錯題本備份」的 .json 檔')}};
+  r.readAsText(file);
+}
+var wipeArm=0;
+function wipe(b){
+  if(!wipeArm){wipeArm=setTimeout(function(){wipeArm=0;b.textContent='清空資料'},4000);b.textContent='再按一次，清空全部';return}
+  clearTimeout(wipeArm);wipeArm=0;b.textContent='清空資料';
+  var old=STORE;STORE={};persist();notify();toast('已清空',function(){STORE=old;persist();notify()});
+}
+/* ---------- shell ---------- */
+function renderHeader(){
+  var due=S.flat.filter(function(q){return q.l==='W'}).length;
+  var n=S.flat.length;$('hc').innerHTML=n?'待複習<b>'+due+'</b>題':'<b style="margin:0">國考錯題本</b>';$('hdr-sum').textContent=n?'國考錯題本　共 '+n+' 題，已掌握 '+(n-due)+' 題':'司律第一試，還沒有錯題';$('hp').style.width=(n?(n-due)/n*100:0)+'%';
+  document.body.classList.toggle('su',S.ready&&!n&&S.tab==='review');
+  var nb=$('nb-due');nb.hidden=true;nb.textContent=due;
+}
+function renderActive(){
+  renderHeader();
+  if(S.tab==='review')renderReview();
+  else if(S.tab==='stats')renderStats();
+  else if(S.tab==='list'){refreshListFilters();renderList()}
+  else if(S.tab==='add'){if(S.addMode==='one')updateNote();else if(S.addMode==='grid'&&!(document.activeElement&&document.activeElement.hasAttribute('data-ga')))renderGrid()}
+}
+var pendingRender=false;
+function scheduleRender(){
+  var ae=document.activeElement;
+  if(ae&&(ae.tagName==='INPUT'||ae.tagName==='SELECT')&&(ae.id==='ed-a'||ae.id==='ed-c'||ae.id==='lf-q')){pendingRender=true;return}
+  renderActive();
+}
+document.addEventListener('focusout',function(){if(pendingRender){pendingRender=false;setTimeout(renderActive,80)}});
+function setTab(t){
+  closeGuide();
+  S.tab=t;
+  ['review','add','stats','list'].forEach(function(x){$('v-'+x).hidden=(x!==t)});
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){var on=b.getAttribute('data-tab')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  lsSet('qb.tab',t);
+  renderActive();
+  window.scrollTo(0,0);
+}
+function go(t){if(location.hash==='#'+t)setTab(t);else location.hash='#'+t}
+window.addEventListener('hashchange',function(){var t=location.hash.slice(1);if(['review','add','stats','list'].indexOf(t)>=0)setTab(t)});
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act],[data-tab]'); if(!t)return;
+  if(t.hasAttribute('data-tab')){closeGuide();go(t.getAttribute('data-tab'));return}
+  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v'),uid=t.getAttribute('data-uid');
+  if(a==='guide'){if($('v-guide').hidden)openGuide();else closeGuide();return}
+  if(a==='gback'){closeGuide();return}
+  if(a==='goadd'){closeGuide();setAddMode(v);go('add');return}
+  if(a==='bkexp'){exportData();return}
+  if(a==='bkimp'){$('bk-file').click();return}
+  if(a==='wipe'){wipe(t);return}
+  if(a==='vol'){S.vol=v;renderReview()}
+  else if(a==='toggle'){var k=t.getAttribute('data-key');if(S.open.has(k))S.open.delete(k);else S.open.add(k);renderReview()}
+  else if(a==='startrev'){S.open.add(t.getAttribute('data-key'));renderReview();var g=document.querySelector('.grp.open');if(g)window.scrollTo(0,g.getBoundingClientRect().top+window.pageYOffset-document.querySelector('header').offsetHeight-6)}
+  else if(a==='morechap'){S.showAllChap=!S.showAllChap;renderReview()}
+  else if(a==='moreart'){S.showAllArt=!S.showAllArt;renderReview()}
+  else if(a==='right'||a==='wrong'){answer(uid,a)}
+  else if(a==='golist'){S.lf={sub:'',st:'unc',chap:'',year:'',q:'',more:60};$('lf-q').value='';go('list')}
+  else if(a==='mode'){S.mode=v;renderStats()}
+  else if(a==='ssub'){S.ss=v;renderStats()}
+  else if(a==='openq'){S.openQ=(S.openQ===uid)?'':uid;S.confirmDel='';renderList()}
+  else if(a==='morelist'){S.lf.more+=60;renderList()}
+  else if(a==='del'){
+    if(S.confirmDel===uid){var q=byUid(uid);S.confirmDel='';S.openQ='';if(q&&DB)removeEntry(q.id,q.k).then(function(){toast('已刪除 '+qLabel(q))}).catch(fail)}
+    else{S.confirmDel=uid;renderList();setTimeout(function(){if(S.confirmDel===uid){S.confirmDel='';if(S.tab==='list')renderList()}},4000)}
+  }
+  else if(a==='admode')setAddMode(v)
+  else if(a==='gvol'){if(v!==G.vol){if(gKeys().length)toast('先存入或清除目前點的題號，再換卷');else{G.vol=v;gSave();renderGrid()}}}
+  else if(a==='gyear'){if(gKeys().length)toast('先存入或清除目前點的題號，再換年度');else{G.y=Math.min(150,Math.max(80,G.y+(+v)));gSave();renderGrid()}}
+  else if(a==='gpick'){var n=t.getAttribute('data-n'),p=G.pick[n];if(!p)G.pick[n]={r:'W',a:'',s:''};else if(p.r==='W')p.r='R';else delete G.pick[n];gSave();gMarks();renderPicks()}
+  else if(a==='gclear'){var op=G.pick;G.pick={};gSave();gMarks();renderPicks();toast('已清除',function(){G.pick=op;gSave();gMarks();renderPicks()})}
+  else if(a==='gsave')gSaveAll()
+  else if(a==='imok')imApply()
+  else if(a==='imno'){IM=null;$('im-out').innerHTML=''}
+  else if(a==='avol'){S.add.vol=v;var vol=VOLS.filter(function(x){return x[0]===v})[0];if(vol[2].indexOf(S.add.sub)<0)S.add.sub=vol[2][0];buildAddTop();buildAddChap();updateNote()}
+  else if(a==='asub'){S.add.sub=v;buildAddTop();buildAddChap();$('a-art').value='';updateNote()}
+});
+document.addEventListener('change',function(e){
+  var t=e.target; if(!t.getAttribute)return;
+  if(t.hasAttribute('data-gs')){G.pick[t.getAttribute('data-gs')].s=t.value;gSave();renderPicks();return}
+  var ed=t.getAttribute('data-edit');
+  if(ed){var q=byUid(t.getAttribute('data-uid'));if(!q)return;
+    if(ed==='chap')updateEntry(q,{c:t.value});
+    else updateEntry(q,{a:t.value.split(/[,，、;；]+/).map(function(x){return x.trim()}).filter(Boolean)});
+    return}
+  if(t.id==='lf-sub'){S.lf.sub=t.value;S.lf.chap='';S.lf.more=60;refreshListFilters();renderList()}
+  else if(t.id==='lf-st'){S.lf.st=t.value;S.lf.more=60;renderList()}
+  else if(t.id==='lf-chap'){S.lf.chap=t.value;S.lf.more=60;renderList()}
+  else if(t.id==='lf-year'){S.lf.year=t.value;S.lf.more=60;renderList()}
+  else if(t.id==='a-chap'){S.add.manual=true;$('a-auto').textContent=''}
+  else if(t.id==='a-year'||t.id==='a-qno'){updateNote()}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  var gn=t.getAttribute('data-ga');
+  if(gn&&G.pick[gn]){G.pick[gn].a=t.value;gSave();$('ph-'+gn).textContent=(byRange(G.vol,G.y,+gn)?gSub(gn)+'　':'')+pickHint(gn);return}
+  if(t.id==='lf-q'){S.lf.q=t.value;S.lf.more=60;renderList()}
+  else if(t.id==='a-art'&&!S.add.manual&&!noCh(S.add.sub)){
+    var c=chapterFor(S.add.sub,t.value); $('a-chap').value=c||'';$('a-auto').textContent=c?'（依條號自動選）':'';
+  }
+  else if(t.id==='a-qno'||t.id==='a-year'){updateNote()}
+});
+$('a-wrong').addEventListener('click',function(){saveAdd('wrong')});
+$('a-right').addEventListener('click',function(){saveAdd('right')});
+$('a-qno').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('a-art').focus()}});
+
+$('im-btn').addEventListener('click',function(){$('im-file').click()});
+$('im-file').addEventListener('change',function(e){if(e.target.files.length)doImport(Array.prototype.slice.call(e.target.files));e.target.value=''});
+$('bk-file').addEventListener('change',function(e){var f=e.target.files[0];if(f)importData(f);e.target.value=''});
+/* ---------- boot ---------- */
+(function initForm(){
+  var sub=lsGet('qb.sub'); if(sub&&CODE[sub]){S.add.sub=sub;S.add.vol=volOf(sub)}
+  $('a-year').value=lsGet('qb.year')||'115';
+  buildAddTop();buildAddChap();
+  var am=lsGet('qb.add');setAddMode(['grid','file','one'].indexOf(am)<0?'grid':am);
+  var t=location.hash.slice(1); if(['review','add','stats','list'].indexOf(t)<0)t=lsGet('qb.tab'); if(['review','add','stats','list'].indexOf(t)<0)t='review';
+  setTab(t);
+})();
+function showStatus(msg,warn){var el=$('status');el.hidden=!msg;el.textContent=msg||'';el.classList.toggle('warn',!!warn)}
+var loadTimer=setTimeout(function(){if(!S.ready)showStatus('暫時連不上資料庫，畫面上的資料可能不是最新的。',true)},10000);
+Promise.resolve(LOCALDB).then(function(db){
+  if(!db){clearTimeout(loadTimer);showStatus('這個頁面需要登入後才能讀寫資料庫。請從 Claude 開啟。',true);S.ready=true;renderActive();return}
+  DB=db;
+  db.collection('sets').onSnapshot(function(snap){
+    var m=new Map();snap.docs.forEach(function(d){m.set(d.id,d.data())});
+    S.sets=m;flatten();
+    if(!snap.metadata.fromCache){S.ready=true;clearTimeout(loadTimer);showStatus('');saveWarn()}
+    else if(snap.docs.length&&!S.ready){S.ready=true}
+    scheduleRender();
+  },function(err){
+    clearTimeout(loadTimer);S.ready=true;
+    showStatus((err&&err.code==='revoked')?'資料庫連線已中斷，請重新開啟頁面。':'讀取資料時發生錯誤（'+(err&&err.code||'未知')+'）。',true);
+    renderActive();
+  });
+}).catch(function(){clearTimeout(loadTimer);showStatus('資料庫無法使用。',true)});
+})();
+</script>
+
+<style>
+#xi{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg);color:var(--tx);padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px))}
+#xi>div{max-width:480px;margin:0 auto}#xi img{width:72px;height:72px;border-radius:17px;display:block}
+#xi h1{font-size:28px;line-height:1.3;margin:18px 0 6px}#xi p{margin:0 0 14px;color:var(--mu)}
+#xi ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:n}#xi li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--bd);font-size:16px}
+#xi li:before{content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--a2);color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center}
+#xi small{display:block;color:var(--mu);font-size:13.5px}#xi svg{width:20px;height:20px;vertical-align:-4px;color:var(--ac)}
+#xi .go{display:block;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--ac);color:var(--bg);font-size:18px;font-weight:700;margin:0 0 6px;text-align:center;text-decoration:none;line-height:54px;padding:0}
+#xi .sk{display:block;width:100%;min-height:48px;border:0;background:none;color:var(--ac);font-size:15px}
+#xt{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:95;max-width:440px;margin:0 auto;padding:13px 16px;border-radius:14px;background:#2b5d5a;color:#fff;font-size:15px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+</style>
+<script>
+{// 安裝說明與離線存檔。紀錄本身不在這裡處理，也不會離開這支手機。
+const VER='400acde1dd',KEY='mistakes',NAME='國考錯題本',C='app-'+KEY,MARK='app-build:'+VER;
+const ua=navigator.userAgent,AND=/Android/i.test(ua),IOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,LINE=/\bLine\//i.test(ua),INAPP=LINE||/FBAN|FBAV|FB_IAB|Instagram|Threads|Barcelona|MicroMessenger/i.test(ua);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const say=(t,ms)=>{document.getElementById('xt')?.remove();const e=document.createElement('div');e.id='xt';e.setAttribute('role','status');e.textContent=t;e.onclick=()=>e.remove();document.body.append(e);setTimeout(()=>e.remove(),ms||6000)};
+const fetchShell=async c=>{const r=await fetch('index.html?'+VER,{cache:'no-store'});if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('app-build:')||!t.trimEnd().endsWith('</html>'))throw Error('incomplete');await c.put('shell',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}))};
+async function store(){
+ if(!('serviceWorker'in navigator)||!window.caches||INAPP)return;
+ try{await navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'});await navigator.serviceWorker.ready;
+  const c=await caches.open(C);if(!await c.match('shell'))await fetchShell(c);
+  if(SA&&!get(C+'.ok')){put(C+'.ok','1');say('✓ 裝好了，之後沒網路也能用')}}
+ catch(e){if(SA&&!get(C+'.ok'))say('還沒存好。請連上網路，關掉再打開一次。',9000)}}
+document.readyState==='complete'?store():addEventListener('load',store);
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(document.getElementById('xi'))draw()});
+addEventListener('appinstalled',()=>{document.getElementById('xi')?.remove();say('✓ 已裝到主畫面，請從那裡打開')});
+const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+function draw(){let e=document.getElementById('xi');if(!e){e=document.createElement('div');e.id='xi';e.setAttribute('role','dialog');e.setAttribute('aria-label','安裝說明');document.body.append(e)}
+ const here=location.origin+location.pathname;let b='';
+ if(INAPP)b=`<h1>請換到${IOS?' Safari ':' Chrome '}打開</h1><p>這裡是${LINE?' LINE ':'其他 App '}裡面的瀏覽器，不能安裝，紀錄也可能不見。</p>`+(LINE?`<a class="go" href="${here}?openExternalBrowser=1">用瀏覽器打開</a>`:`<ol><li><span>點畫面角落的選單「⋯」</span></li><li><span>選「在瀏覽器開啟」或「用外部瀏覽器開啟」</span></li></ol>`)+`<button class="${LINE?'sk':'go'}" id="xc">複製網址</button>`;
+ else if(AND)b=`<h1>把「${NAME}」裝到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p>`+(ask?'<button class="go" id="xa">安裝</button>':`<ol><li><span>點 Chrome 右上角「⋮」</span></li><li><span>選「加到主畫面」或「安裝應用程式」</span></li><li><span>從主畫面打開「${NAME}」<small>第一次打開時要有網路。</small></span></li></ol>`);
+ else b=`<h1>把「${NAME}」加到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p><ol><li><span>點分享 ${share}<small>沒看到的話，先點網址列旁的「⋯」。請用 Safari。</small></span></li><li><span>往下找「加入主畫面」，再點「加入」<small>找不到就點「更多」。有「以網頁 App 開啟」時請保持打開。</small></span></li><li><span>從主畫面打開「${NAME}」<small>第一次要有網路，看到「✓ 裝好了」就完成。</small></span></li></ol><p>主畫面版和 Safari 裡的紀錄是分開的，請裝好再開始記。</p>`;
+ e.innerHTML=`<div><img src="icon-180.png" alt="">${b}<button class="sk" id="xs">${INAPP?'先看看就好':'先不安裝，直接使用'}</button></div>`;
+ e.querySelector('#xs').onclick=()=>{put(C+'.skip','1');e.remove()};
+ const a=e.querySelector('#xa');if(a)a.onclick=async()=>{const q=ask;ask=null;q.prompt();const r=await q.userChoice.catch(()=>({}));if(r.outcome!=='accepted')draw()};
+ const c=e.querySelector('#xc');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(here);c.textContent='已複製，請貼到瀏覽器'}catch(x){c.textContent=here}}}
+if(!SA&&(IOS||AND)&&(INAPP||!get(C+'.skip')))draw();
+}
+</script>
+<!-- app-build:400acde1dd -->
+</body></html>

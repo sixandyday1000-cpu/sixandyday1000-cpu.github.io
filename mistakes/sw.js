@@ -1,5 +1,5 @@
 // 安裝時把整個網頁存進手機；打開時先交出存好的那一份，斷網也能用。有新版時下次打開就會換上。
-const VER='400acde1dd',C='app-mistakes';
+const VER='7df09df45d',C='app-mistakes';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const r=await fetch('index.html?'+VER,{cache:'no-store'});if(!r.ok)throw Error(r.status);const t=await r.text();
  if(!t.includes('app-build:'+VER)||!t.trimEnd().endsWith('</html>'))throw Error('incomplete');

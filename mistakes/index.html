@@ -989,13 +989,14 @@ Promise.resolve(LOCALDB).then(function(db){
 </style>
 <script>
 {// 安裝說明與離線存檔。紀錄本身不在這裡處理，也不會離開這支手機。
-const VER='400acde1dd',KEY='mistakes',NAME='國考錯題本',C='app-'+KEY,MARK='app-build:'+VER;
+const VER='7df09df45d',KEY='mistakes',NAME='國考錯題本',C='app-'+KEY,MARK='app-build:'+VER;
 const ua=navigator.userAgent,AND=/Android/i.test(ua),IOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,LINE=/\bLine\//i.test(ua),INAPP=LINE||/FBAN|FBAV|FB_IAB|Instagram|Threads|Barcelona|MicroMessenger/i.test(ua);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const say=(t,ms)=>{document.getElementById('xt')?.remove();const e=document.createElement('div');e.id='xt';e.setAttribute('role','status');e.textContent=t;e.onclick=()=>e.remove();document.body.append(e);setTimeout(()=>e.remove(),ms||6000)};
 const fetchShell=async c=>{const r=await fetch('index.html?'+VER,{cache:'no-store'});if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes('app-build:')||!t.trimEnd().endsWith('</html>'))throw Error('incomplete');await c.put('shell',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}))};
 async function store(){
+ if(KEY==='law')return;// 法條離線版有自己的離線存檔與 ✓ 提示
  if(!('serviceWorker'in navigator)||!window.caches||INAPP)return;
  try{await navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'});await navigator.serviceWorker.ready;
   const c=await caches.open(C);if(!await c.match('shell'))await fetchShell(c);
@@ -1003,13 +1004,13 @@ async function store(){
  catch(e){if(SA&&!get(C+'.ok'))say('還沒存好。請連上網路，關掉再打開一次。',9000)}}
 document.readyState==='complete'?store():addEventListener('load',store);
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(document.getElementById('xi'))draw()});
-addEventListener('appinstalled',()=>{document.getElementById('xi')?.remove();say('✓ 已裝到主畫面，請從那裡打開')});
+addEventListener('appinstalled',()=>{document.getElementById('xi')?.remove();say('✓ 已裝到主畫面，請從那裡打開'+(KEY==='law'?'一次':''))});
 const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
 function draw(){let e=document.getElementById('xi');if(!e){e=document.createElement('div');e.id='xi';e.setAttribute('role','dialog');e.setAttribute('aria-label','安裝說明');document.body.append(e)}
  const here=location.origin+location.pathname;let b='';
  if(INAPP)b=`<h1>請換到${IOS?' Safari ':' Chrome '}打開</h1><p>這裡是${LINE?' LINE ':'其他 App '}裡面的瀏覽器，不能安裝，紀錄也可能不見。</p>`+(LINE?`<a class="go" href="${here}?openExternalBrowser=1">用瀏覽器打開</a>`:`<ol><li><span>點畫面角落的選單「⋯」</span></li><li><span>選「在瀏覽器開啟」或「用外部瀏覽器開啟」</span></li></ol>`)+`<button class="${LINE?'sk':'go'}" id="xc">複製網址</button>`;
- else if(AND)b=`<h1>把「${NAME}」裝到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p>`+(ask?'<button class="go" id="xa">安裝</button>':`<ol><li><span>點 Chrome 右上角「⋮」</span></li><li><span>選「加到主畫面」或「安裝應用程式」</span></li><li><span>從主畫面打開「${NAME}」<small>第一次打開時要有網路。</small></span></li></ol>`);
- else b=`<h1>把「${NAME}」加到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p><ol><li><span>點分享 ${share}<small>沒看到的話，先點網址列旁的「⋯」。請用 Safari。</small></span></li><li><span>往下找「加入主畫面」，再點「加入」<small>找不到就點「更多」。有「以網頁 App 開啟」時請保持打開。</small></span></li><li><span>從主畫面打開「${NAME}」<small>第一次要有網路，看到「✓ 裝好了」就完成。</small></span></li></ol><p>主畫面版和 Safari 裡的紀錄是分開的，請裝好再開始記。</p>`;
+ else if(AND)b=`<h1>把「${NAME}」裝到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p>`+(ask?'<button class="go" id="xa">安裝</button>':`<ol><li><span>點 Chrome 右上角「⋮」</span></li><li><span>選「加到主畫面」或「安裝應用程式」</span></li><li><span>從主畫面打開「${NAME}」<small>第一次打開時要有網路${KEY==='law'?'，看到「✓ 可以離線使用」就完成':''}。</small></span></li></ol>`);
+ else b=`<h1>把「${NAME}」加到主畫面</h1><p>裝好後像一般 App 一樣打開，沒網路也能用。</p><ol><li><span>點分享 ${share}<small>沒看到的話，先點網址列旁的「⋯」。請用 Safari。</small></span></li><li><span>往下找「加入主畫面」，再點「加入」<small>找不到就點「更多」。有「以網頁 App 開啟」時請保持打開。</small></span></li><li><span>從主畫面打開「${NAME}」<small>第一次要有網路，看到「✓ ${KEY==='law'?'可以離線使用':'裝好了'}」就完成。</small></span></li></ol><p>主畫面版和 Safari 裡的${KEY==='law'?'畫線、書籤':'紀錄'}是分開的，請裝好再開始記。</p>`;
  e.innerHTML=`<div><img src="icon-180.png" alt="">${b}<button class="sk" id="xs">${INAPP?'先看看就好':'先不安裝，直接使用'}</button></div>`;
  e.querySelector('#xs').onclick=()=>{put(C+'.skip','1');e.remove()};
  const a=e.querySelector('#xa');if(a)a.onclick=async()=>{const q=ask;ask=null;q.prompt();const r=await q.userChoice.catch(()=>({}));if(r.outcome!=='accepted')draw()};
@@ -1017,5 +1018,5 @@ function draw(){let e=document.getElementById('xi');if(!e){e=document.createElem
 if(!SA&&(IOS||AND)&&(INAPP||!get(C+'.skip')))draw();
 }
 </script>
-<!-- app-build:400acde1dd -->
+<!-- app-build:7df09df45d -->
 </body></html>

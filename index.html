@@ -73,6 +73,10 @@ details{border-bottom:1px solid var(--bd)}summary{cursor:pointer;font-weight:600
 mark{background:var(--hy);color:inherit}
 .cu{text-decoration:underline solid var(--bad) 2px;text-underline-offset:4px}.cy{background:var(--hy)}.cg{background:var(--hg)}.cp{background:var(--hp)}[data-h]{cursor:pointer}
 .lost{font-size:13px!important;color:var(--mu)}
+.ab.ed{width:auto;padding:0 8px;font-size:14px;font-weight:600;color:var(--ac)}
+.mine{background:var(--a2);border-radius:10px;padding:10px 12px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(var(--fs) - 1px);line-height:1.65;cursor:pointer}
+.edit{margin-top:14px}.edit textarea{display:block;min-height:120px;background:var(--a2);border-color:var(--ac);line-height:1.6;resize:none;overflow:hidden}
+.edit div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .why{border:0;background:none;color:var(--ac);font-weight:600;font-size:14px;padding:0 0 0 1.6em;margin-bottom:-10px}.why::after{content:' ＋'}.why[aria-expanded=true]::after{content:' －'}.wt{background:var(--a2);border-radius:10px;padding:12px 14px;margin-top:12px}.art .wt p{padding-left:0;font-size:calc(var(--fs) - 1px);line-height:1.75}.art .wt p.wd{font-size:13px;color:var(--mu);margin-bottom:4px}.art .wt p.wd b{color:var(--tx);font-size:15px}.wt p+p.wd{margin-top:14px;border-top:1px solid var(--bd);padding-top:12px}
 .flash{animation:f 1.6s ease-out}@keyframes f{0%,40%{background:var(--a2)}}
 dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:100%;max-width:none;max-height:86dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
@@ -94,7 +98,7 @@ dialog{width:560px;margin:auto;border-radius:18px}#pen{left:calc(50% + 200px)}}
 </style></head><body>
 <div id="app">
 <section id="side">
- <div class="hd"><div class="hr"><b id="ver">離線版</b><button id="pill"></button><button id="hb">條文書籤</button></div>
+ <div class="hd"><div class="hr"><b id="ver">離線版</b><button id="pill"></button><button id="hb">筆記與書籤</button></div>
   <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="民法 184、500、不當得利" aria-label="搜尋法規、條號或關鍵字"></div>
  <div id="jump" class="scroll"></div>
  <div class="pane" id="v0"><div class="in">
@@ -205,6 +209,8 @@ function refs(t,self,loose){const o=[];let prev=null;for(const m of t.matchAll(l
   const r={s:m.index,e:m.index+m[0].length,p,a};prev=r;if(p&&(p!==self||loose||arts.has(a)))o.push(r)}return o}
 const refAttr=r=>`class="ref" role="link" tabindex="0" data-rp="${r.p}" data-ra="${esc(r.a)}"`;
 
+const linkNote=(t,p)=>{let h='',i=0;for(const r of refs(t,p,true)){h+=esc(t.slice(i,r.s))+`<span ${refAttr(r)}>${esc(t.slice(r.s,r.e))}</span>`;i=r.e}return h+esc(t.slice(i))};
+
 /* 比對器：純數字時，條號和內文都找，國字與阿拉伯數字視為相同 */
 const RUN=/[零〇○一二三四五六七八九十百千萬億兩]+|\d[\d,]*/g;
 function cn(n){if(n>=1e4){const l=n%1e4;return cn(Math.floor(n/1e4)).replace(/^一十/,'十')+'萬'+(l?(l<1e3?'零':'')+cn(l):'')}if(n<10)return D[n];const U=['','十','百','千'];let o='',z=false;const s=String(n);for(let i=0;i<s.length;i++){const d=+s[i],u=s.length-1-i;if(d){if(z)o+='零';z=false;o+=D[d]+U[u]}else z=true}return o}
@@ -231,10 +237,11 @@ function fmt(t,p,h,ts){const A=anchor(t,h),H=A.filter(x=>!x.lost),R=refs(t,p),lo
  return L.map(l=>`<p data-o="${l.o}"${l.c?` class="${l.c}"`:''}${n>1&&l.n?` data-n="${l.n}"`:''}>${inline(l.x,l.o,H,R,ts)}</p>`).join('')+lost}
 const I={st:'<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',cp:'<svg viewBox="0 0 24 24"><path d="M9 9h10v11H9zM5 15V4h10"/></svg>'};
 const live=k=>notes[k]&&!notes[k].del?notes[k]:null;
-let find=null;
-function art(p,[a,t],ts){const n=live(key(p,a)),e=esc(no(a));return`<article class="art${n?.s?' star':''}" id="a${esc(a)}" data-a="${esc(a)}"><header><b>${ts?`<button data-do="see">${e} ›</button>`:e}</b><button class="ab st" data-do="st" aria-pressed="${!!n?.s}" aria-label="${e}加入書籤">${I.st}</button><button class="ab" data-do="cp" aria-label="複製${e}">${I.cp}</button></header><div class="tt">${fmt(t,p,n?.h,ts)}</div>${WHY.has(p)?`<button class="why" data-do="why" aria-expanded="false">修法理由</button>`:''}</article>`}
+let find=null,edit=null;
+const mine=(p,n)=>n?.t?`<div class="mine" data-do="ed" role="button" tabindex="0" aria-label="編輯筆記">${linkNote(n.t,p)}</div>`:'';
+function art(p,[a,t],ts){const n=live(key(p,a)),e=esc(no(a));return`<article class="art${n?.s?' star':''}" id="a${esc(a)}" data-a="${esc(a)}"><header><b>${ts?`<button data-do="see">${e} ›</button>`:e}</b><button class="ab ed" data-do="ed" aria-label="寫筆記，${e}">筆記</button><button class="ab st" data-do="st" aria-pressed="${!!n?.s}" aria-label="${e}加入書籤">${I.st}</button><button class="ab" data-do="cp" aria-label="複製${e}">${I.cp}</button></header><div class="tt">${fmt(t,p,n?.h,ts)}</div>${WHY.has(p)?`<button class="why" data-do="why" aria-expanded="false">修法理由</button>`:''}${mine(p,n)}</article>`}
 const WHY=new Set(['B0000001','C0000001']);
-function paint(ts){find=ts||null;
+function paint(ts){find=ts||null;closeEd();
  const l=law;let list=l.a.map((x,i)=>[x,i]);if(ts){const g=new Map;for(const e of list){const x=e[0];if(x[0][0]==='#')continue;const s=ts.test(x[0],x[1]);if(s)g.set(e,s)}list=[...g.keys()].sort((a,b)=>g.get(b)-g.get(a)||a[1]-b[1])}let h='';
  if(ts)h=`<p class="info">${list.length?`${ts.num?`條號或內文有 ${esc(ts.label)} 的共 ${list.length} 條`:`有 ${list.length} 條提到`}${list.length>300?'，先列前 300 條':''}。點條號可回到原文位置。`:'這部法裡找不到，換別的數字或短一點的關鍵字試試。'}</p>`;
  else{h=`<p class="info">最新異動 ${ymd(l.d)}　<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=${l.p}">官方全文</a></p>`;
@@ -244,7 +251,7 @@ function goTo(id,flash){const e=$(id);if(!e)return false;let n=0;const f=()=>{$(
 async function openLaw(p,a){
  if(!BY[p])return home();
  document.body.classList.add('reading');$('rt').textContent=nm(p);for(const i of['pin','aa','fw'])$(i).hidden=false;
- if(cur!==p||!law){savePos();cur=p;law=null;$('fq').value='';$('body').innerHTML='<p class="empty">載入條文中…</p>';drawTabs();
+ if(cur!==p||!law){closeEd();savePos();cur=p;law=null;$('fq').value='';$('body').innerHTML='<p class="empty">載入條文中…</p>';drawTabs();
   try{const l=await getLaw(p);if(cur!==p)return;law=l;arts=new Set(l.a.map(x=>x[0]))}catch{if(cur===p){cur=null;$('body').innerHTML='<div class="empty"><p>條文載入失敗，請確認網路後再試一次。</p><button class="p" id="again">重新載入</button></div>';$('again').onclick=()=>openLaw(p,a)}return}
   $('tocb').hidden=!law.a.some(x=>x[0][0]==='#');paint()}
  else if(find){$('fq').value='';paint()}
@@ -253,7 +260,7 @@ async function openLaw(p,a){
  if(a){pos[p]=a;LS.set('pos',pos)}drawHero()}
 function savePos(){if(!law||find||!document.body.classList.contains('reading'))return;const r=$('rp').getBoundingClientRect();if($('rp').scrollTop<60)delete pos[law.p];else for(const e of $('body').querySelectorAll('.art')){if(e.getBoundingClientRect().bottom>r.top+30){pos[law.p]=e.dataset.a;break}}LS.set('pos',pos)}
 let pt;$('rp').addEventListener('scroll',()=>{clearTimeout(pt);pt=setTimeout(()=>{savePos();drawHero()},300)},{passive:true});
-function home(){savePos();document.body.classList.remove('reading')}
+function home(){closeEd();savePos();document.body.classList.remove('reading')}
 function route(){const m=location.hash.match(/^#([A-Z]\d{7})(?:-(.+))?$/);if(m)return openLaw(m[1],m[2]&&decodeURIComponent(m[2]));home();drawHero()}
 function nav(p,a){if($('dg').open)$('dg').close();const h='#'+p+(a?'-'+a:'');if(location.hash===h)route();else location.hash=h}
 $('back').onclick=()=>{if($('q').value){$('q').value='';search()}location.hash='#laws'};
@@ -285,14 +292,15 @@ function marks(first){const S=all().filter(n=>n.s),g=new Map;if(first)g.set(firs
 function sheet(t,h){$('dt').textContent=t;$('db').innerHTML=h;if(!$('dg').open)$('dg').showModal();$('db').scrollTop=0}
 $('dx').onclick=()=>$('dg').close();$('dg').addEventListener('click',e=>{if(e.target===$('dg'))$('dg').close()});
 $('bmb').onclick=()=>{savePos();sheet('切換法規',catsHtml(0)+`<div class="sec"><h2>條文書籤</h2>${marks(cur)}</div><button class="tx" data-edit>編輯上方的法規分頁</button>`)};
-$('hb').onclick=()=>sheet('條文書籤',marks());$('pill').onclick=()=>sheet('法條更新',upHtml());
+const noteList=()=>{const L=all().filter(n=>n.t.trim());let last='',h='';for(const n of L){if(n.p!==last)h+=`${last?'</div>':''}<p style="font-weight:600;margin:10px 0 6px">${esc(nm(n.p))}</p><div class="cd">`;last=n.p;h+=`<button class="hit" data-p="${esc(n.p)}" data-a="${esc(n.a)}"><b>${esc(no(n.a))}<small>到法條 ›</small></b><p class="nt">${esc(n.t)}</p></button>`}return h?h+'</div>':'<p class="empty">還沒有筆記。打開法規後，點條號右邊的「筆記」就能寫。</p>'};
+$('hb').onclick=()=>{closeEd();sheet('筆記與書籤',`<div class="sec" style="border:0;padding-top:4px"><h2>筆記</h2>${noteList()}</div><div class="sec"><h2>條文書籤</h2>${marks()}</div>`)};$('pill').onclick=()=>sheet('法條更新',upHtml());
 function editPins(){const L=pins();sheet('編輯法規分頁',`<input id="aq" type="search" autocomplete="off" placeholder="輸入法規名稱來加入" aria-label="加入法規"><div id="al"></div><div id="el" style="margin-top:10px">${L.map((p,i)=>`<div class="er"><span>${esc(nm(p))}</span><button data-m="${i},-1" aria-label="上移${esc(nm(p))}" ${i?'':'disabled'}>↑</button><button data-m="${i},1" aria-label="下移${esc(nm(p))}" ${i<L.length-1?'':'disabled'}>↓</button><button data-m="${i},0">移除</button></div>`).join('')}</div>`);
  $('aq').oninput=()=>{$('al').innerHTML=lookup($('aq').value).filter(l=>!pins().includes(l.p)).slice(0,6).map(l=>`<button class="row" data-add="${l.p}"><span>${esc(l.name)}</span><small>加入</small></button>`).join('')}}
 $('db').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),a=e.target.closest('[data-add]'),h=e.target.closest('[data-hd]');const L=pins(),y=$('db').scrollTop;
  if(m){const[i,d]=m.dataset.m.split(',').map(Number);if(d){const[x]=L.splice(i,1);L.splice(i+d,0,x)}else L.splice(i,1);setPins(L);editPins();$('db').scrollTop=y}
  if(a){setPins([...L,a.dataset.add]);editPins()}
  if(h){$('dg').close();if(find){$('fq').value='';paint()}goTo('h'+h.dataset.hd)}});
-async function peek(p,a){sheet(nm(p)+' '+no(a),'<p class="empty">載入中…</p>');const t=$('dt').textContent;try{const l=await getLaw(p),x=l.a.find(x=>x[0]===a);if($('dt').textContent!==t)return;$('db').innerHTML=(x?`<div class="art" style="padding-top:12px">${fmt(x[1],p,live(key(p,a))?.h).replace(/data-h="\d+"/g,'')}</div>`:'<p class="empty">現行條文裡沒有這一條。</p>')+`<button class="p bg" data-p="${p}"${x?` data-a="${esc(a)}"`:''}>前往${x?'這一條':'這部法規'}</button>`}catch{$('db').innerHTML='<p class="empty">載入失敗，請確認網路後再試一次。</p>'}}
+async function peek(p,a){sheet(nm(p)+' '+no(a),'<p class="empty">載入中…</p>');const t=$('dt').textContent;try{const l=await getLaw(p),x=l.a.find(x=>x[0]===a);if($('dt').textContent!==t)return;$('db').innerHTML=(x?`<div class="art" style="padding-top:12px">${fmt(x[1],p,live(key(p,a))?.h).replace(/data-h="\d+"/g,'')}${live(key(p,a))?.t?`<div class="mine" style="cursor:auto">${linkNote(live(key(p,a)).t,p)}</div>`:''}</div>`:'<p class="empty">現行條文裡沒有這一條。</p>')+`<button class="p bg" data-p="${p}"${x?` data-a="${esc(a)}"`:''}>前往${x?'這一條':'這部法規'}</button>`}catch{$('db').innerHTML='<p class="empty">載入失敗，請確認網路後再試一次。</p>'}}
 let fsz=LS.get('fs',17);const setFs=()=>document.documentElement.style.setProperty('--fs',fsz+'px');setFs();
 $('aa').onclick=()=>{const S=[15,17,19,22];fsz=S[(S.indexOf(fsz)+1)%4];setFs();LS.set('fs',fsz);toast('字級 '+fsz)};
 $('tocb').onclick=()=>sheet('目錄',law.a.map((x,i)=>{if(x[0][0]!=='#')return'';const f=law.a.slice(i+1).find(y=>y[0][0]!=='#');return`<button class="row" data-hd="${i}" style="padding-left:${x[0][1]*16}px"><span${x[0][1]<2?' style="font-weight:600"':''}>${esc(x[1])}</span><small>${f?'§ '+esc(f[0]):''}</small></button>`}).join(''));
@@ -325,10 +333,14 @@ let ft;$('fq').oninput=()=>{clearTimeout(ft);ft=setTimeout(()=>{if(!law)return;c
 $('fq').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){$('fq').blur();goArt()}};
 function goArt(){const a=law&&parseArt(nz($('fq').value));if(!a||!arts.has(a))return;clearTimeout(ft);$('fq').value='';if(find)paint();goTo('a'+a,true)}
 
-/* 儲存畫線與書籤。舊筆記文字（t）介面已移除，資料原樣保留 */
-function put(k,c){const[p,a]=k.split('_'),o=live(k)||{t:'',s:0,h:[]};const n={t:o.t||'',s:o.s||0,h:o.h||[],...c,p,a,at:Date.now(),dirty:1};if(!n.t.trim()&&!n.s&&!n.h.length)n.del=1;notes[k]=n;if(!LS.set('notes',notes)&&!col)toast('這個瀏覽器不允許儲存，畫線和書籤可能會遺失');patch(k);later()}
+/* 筆記（t）、書籤（s）、畫線（h）：每條一份，直接寫在條文下方 */
+function put(k,c){const[p,a]=k.split('_'),o=live(k)||{t:'',s:0,h:[]};const n={t:o.t||'',s:o.s||0,h:o.h||[],...c,p,a,at:Date.now(),dirty:1};if(!n.t.trim()&&!n.s&&!n.h.length)n.del=1;notes[k]=n;if(!LS.set('notes',notes)&&!col)toast('這個瀏覽器不允許儲存，筆記、畫線和書籤可能會遺失');patch(k);later()}
 const artEl=a=>$('body').querySelector(`.art[data-a="${CSS.escape(a)}"]`);
-function patch(k){const[p,a]=k.split('_');if(law?.p!==p)return;const e=artEl(a);if(!e)return;const n=live(k);e.classList.toggle('star',!!n?.s);e.querySelector('.st').setAttribute('aria-pressed',!!n?.s);e.querySelector('.tt').innerHTML=fmt(law.a.find(x=>x[0]===a)[1],p,n?.h,find);}
+function patch(k){const[p,a]=k.split('_');if(law?.p!==p)return;const e=artEl(a);if(!e)return;const n=live(k);e.classList.toggle('star',!!n?.s);e.querySelector('.st').setAttribute('aria-pressed',!!n?.s);e.querySelector('.tt').innerHTML=fmt(law.a.find(x=>x[0]===a)[1],p,n?.h,find);if(edit===k)return;e.querySelector('.mine')?.remove();e.insertAdjacentHTML('beforeend',mine(p,n))}
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+function closeEd(){const k=edit;if(!k)return;edit=null;$('body').querySelector('.edit')?.remove();if(law)patch(k);flush()}
+function openEd(a){const k=key(law.p,a);if(edit===k)return;closeEd();const e=artEl(a);if(!e)return;edit=k;e.querySelector('.mine')?.remove();e.insertAdjacentHTML('beforeend','<div class="edit"><textarea aria-label="筆記內容" placeholder="寫下爭點、實務見解、口訣。寫「民法 184」會自動變成連結。"></textarea><div><button class="tx" data-do="rm" style="color:var(--bad)">刪除筆記</button><button class="p" data-do="ok">完成</button></div></div>');
+ const t=e.querySelector('textarea');t.value=live(k)?.t||'';grow(t);t.oninput=()=>{grow(t);put(k,{t:t.value})};t.focus({preventScroll:true});t.scrollIntoView({block:'center'})}
 const why=new Map,roc=d=>{const[y,m,x]=d.split('-').map(Number);return`民國 ${y-1911} 年 ${m} 月 ${x} 日`};
 function getWhy(p){if(!why.has(p)){const q=fetch('reasons/'+p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});why.set(p,q);q.catch(()=>why.delete(p))}return why.get(p)}
 async function showWhy(b,p,a){const o=b.nextElementSibling;if(o?.classList.contains('wt')){o.remove();b.setAttribute('aria-expanded',false);return}
@@ -345,6 +357,8 @@ $('body').addEventListener('click',e=>{if(!law||e.target.closest('[data-rp]')||!
  if(picked){picked=false;$('pen').hidden=true}
  const b=e.target.closest('[data-do]');if(!b)return;const a=b.closest('.art').dataset.a,k=key(law.p,a),d=b.dataset.do;
   if(d==='why')showWhy(b,law.p,a);
+ if(d==='ed')openEd(a);if(d==='ok')closeEd();
+ if(d==='rm'){const o=live(k);closeEd();if(o?.t){put(k,{t:''});toast('筆記已刪除',()=>put(k,{t:o.t}))}}
  if(d==='st'){const s=live(k)?.s?0:1;put(k,{s});toast(s?'已加入條文書籤':'已移出條文書籤')}
  if(d==='see'){$('fq').value='';paint();goTo('a'+a,true)}
  if(d==='cp')copy(`${nm(law.p)}${no(a).replace(/ /g,'')}\n${law.a.find(x=>x[0]===a)[1]}`,'條文已複製')});
@@ -368,7 +382,7 @@ const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('
 let tt;function toast(m,undo){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?6000:2200)}
 
 /* 更新 */
-const upHtml=()=>`<div class="hero"><p class="mu">法條資料日期</p><p class="big">${ymd(UP.date)}</p><p class="mu" style="margin-top:6px">${checked?`上次檢查 ${ymd(checked)}。`:''}<span id="off"></span> 有網路時打開，就會自動換上新的條文。畫線和書籤只存在這支手機。</p></div><div class="sec"><h2>修法紀錄</h2>${UP.changes.length?UP.changes.map(u=>`<p style="font-weight:700;margin:14px 0 8px">${ymd(u.date)}</p><div class="cd">${u.laws.map(l=>{const mineA=l.a.filter(a=>live(key(l.p,a)));return`<button class="hit" data-p="${esc(l.p)}"${l.a[0]?` data-a="${esc(l.a[0])}"`:''}><b>${esc(l.n)}</b><p>${l.new?'新收錄':l.gone?'已廢止或移除':l.a.length?'第 '+esc(l.a.slice(0,12).join('、'))+(l.a.length>12?' 等 '+l.a.length:'')+' 條有異動':'施行資訊有異動'}</p>${mineA.length?`<p class="nt">你在第 ${esc(mineA.join('、'))} 條有畫線或書籤</p>`:''}</button>`}).join('')}</div>`).join(''):'<p class="empty">從 2026/12/11 的資料開始記錄。之後有修法，會在這裡列出改了哪些條文，並標出你有畫線或書籤的。</p>'}</div>`;
+const upHtml=()=>`<div class="hero"><p class="mu">法條資料日期</p><p class="big">${ymd(UP.date)}</p><p class="mu" style="margin-top:6px">${checked?`上次檢查 ${ymd(checked)}。`:''}<span id="off"></span> 有網路時打開，就會自動換上新的條文。筆記、畫線和書籤只存在這支手機。</p></div><div class="sec"><h2>修法紀錄</h2>${UP.changes.length?UP.changes.map(u=>`<p style="font-weight:700;margin:14px 0 8px">${ymd(u.date)}</p><div class="cd">${u.laws.map(l=>{const mineA=l.a.filter(a=>live(key(l.p,a)));return`<button class="hit" data-p="${esc(l.p)}"${l.a[0]?` data-a="${esc(l.a[0])}"`:''}><b>${esc(l.n)}</b><p>${l.new?'新收錄':l.gone?'已廢止或移除':l.a.length?'第 '+esc(l.a.slice(0,12).join('、'))+(l.a.length>12?' 等 '+l.a.length:'')+' 條有異動':'施行資訊有異動'}</p>${mineA.length?`<p class="nt">你在第 ${esc(mineA.join('、'))} 條有筆記、畫線或書籤</p>`:''}</button>`}).join('')}</div>`).join(''):'<p class="empty">從 2026/12/11 的資料開始記錄。之後有修法，會在這裡列出改了哪些條文，並標出你有筆記、畫線或書籤的。</p>'}</div>`;
 const pill=()=>$('pill').textContent='更新至 '+ymd(UP.date);
 
 /* 同步：先存在本機，再存到帳號的私人空間 */
@@ -403,7 +417,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script><style>#ofs{display:block;width:100%;text-align:left;margin:0 0 14px;padding:12px 16px;border-radius:12px;font-weight:600;background:#161817;color:#f2efe8;border:0}#ofs.ok{background:var(--a2);color:var(--ac)}</style>
 <script>
 {// 把整個網頁存進手機並核對；出現 ✓ 才代表斷網也打得開。
-const VER='728ad1a259',C='lawshell',el=document.getElementById('ofs'),SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;let busy=false,done=false,msg='';
+const VER='f6a14bd591',C='lawshell',el=document.getElementById('ofs'),SA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;let busy=false,done=false,msg='';
 const off=()=>{const o=document.getElementById('off');if(o&&o.textContent!==msg)o.textContent=msg};
 const say=(t,ok)=>{msg=t;done=!!ok;el.textContent=t;el.classList.toggle('ok',done);off()};
 new MutationObserver(off).observe(document.getElementById('dg'),{childList:true,subtree:true});
@@ -473,18 +487,18 @@ function useCover(my,data){if(PL){if(data)S.set.iconData=data;S.set.icon=my?'cus
  const i=document.querySelector('#xi img');if(i)i.src=cover();say(SA?'✓ 封面換好了':AND?'✓ 已換掉 App 裡的封面':'✓ 封面換好了，接著加入主畫面',5000,1)}
 function pickCover(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.id='xf';f.hidden=true;document.getElementById('xf')?.remove();document.body.append(f);
  f.onchange=()=>{const x=f.files[0];f.remove();if(!x)return;const u=URL.createObjectURL(x),im=new Image();im.onload=()=>{const n=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,180,180);URL.revokeObjectURL(u);useCover(true,c.toDataURL('image/jpeg',.88))};im.onerror=()=>say('這張圖片無法讀取');im.src=u};f.click()}
-const site=location.origin+'/study/',bkName=KEY==='law'?'備份畫線和書籤':'備份我的紀錄';
+const site=location.origin+'/study/',bkName=KEY==='law'?'備份筆記、畫線和書籤':'備份我的紀錄';
 window.xNote=()=>`<div class="xn">${AND?'Android 主畫面上的圖示固定是預設的，這裡只會換 App 裡面的封面。':SA&&IOS?`iPhone 只在「加入主畫面」時記下圖示。要換主畫面上的圖示：<ol><li>先按「${bkName}」。</li><li>用 Safari 打開 ${site} ，選「${NAME}」，在安裝畫面按「換封面」選照片，再加入主畫面。</li><li>從新圖示打開，按「從備份還原」。</li><li>確認紀錄都在，再刪掉舊圖示。</li></ol>`:IOS?'先換封面，再加入主畫面，主畫面就會用這張圖。':'在手機上安裝時才會用到主畫面圖示。'}</div>${!SA&&(IOS||AND)?'<button type="button" class="xl" data-xc="how">加入主畫面</button>':''}`;
-window.xCover=()=>`<div class="xr"><button type="button" data-xc="def" aria-pressed="${!isMy()}"><img src="${ICO}" alt="">預設</button>${photo()?`<button type="button" data-xc="my" aria-pressed="${isMy()}"><img src="${photo()}" alt="">我的照片</button>`:''}</div><button type="button" class="xl" data-xc="pick">從相簿選照片</button>${xNote()}`+(KEY==='law'?`<div class="xb"><div class="xn">畫線、書籤只存在這支手機。換手機或換圖示前先備份。</div><button type="button" class="xl" data-xc="bk">${bkName}</button><button type="button" class="xl" data-xc="rs">從備份還原</button></div>`:'');
+window.xCover=()=>`<div class="xr"><button type="button" data-xc="def" aria-pressed="${!isMy()}"><img src="${ICO}" alt="">預設</button>${photo()?`<button type="button" data-xc="my" aria-pressed="${isMy()}"><img src="${photo()}" alt="">我的照片</button>`:''}</div><button type="button" class="xl" data-xc="pick">從相簿選照片</button>${xNote()}`+(KEY==='law'?`<div class="xb"><div class="xn">筆記、畫線和書籤只存在這支手機。換手機或換圖示前先備份。</div><button type="button" class="xl" data-xc="bk">${bkName}</button><button type="button" class="xl" data-xc="rs">從備份還原</button></div>`:'');
 const fill=()=>document.querySelectorAll('.xcov').forEach(e=>e.innerHTML=xCover());
-/* 法條的畫線、書籤備份（另外兩個 App 本來就有自己的備份） */
+/* 法條的筆記、畫線、書籤備份（另外兩個 App 本來就有自己的備份） */
 async function lawBk(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('law.'))d[k]=localStorage.getItem(k)}
  const n=new Date(),t=JSON.stringify({app:'law',d}),f=new File([t],`法條備份_${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.json`,{type:'application/json'});
  try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e?.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}
 function lawRs(){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.id='xf';f.hidden=true;document.getElementById('xf')?.remove();document.body.append(f);
  f.onchange=async()=>{const x=f.files[0];f.remove();if(!x)return;let o;try{o=JSON.parse(await x.text());if(o.app!=='law'||!Object.keys(o.d).length)throw 0;for(const[k,v]of Object.entries(o.d)){if(!k.startsWith('law.'))throw 0;JSON.parse(v)}}catch(e){say('讀不到備份。請選「法條備份」的 .json 檔');return}
-  if(!confirm('還原後，這支手機現在的畫線和書籤會換成備份裡的。要還原嗎？'))return;for(const[k,v]of Object.entries(o.d))put(k,v);location.reload()};f.click()}
+  if(!confirm('還原後，這支手機現在的筆記、畫線和書籤會換成備份裡的。要還原嗎？'))return;for(const[k,v]of Object.entries(o.d))put(k,v);location.reload()};f.click()}
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-xc]');if(!t)return;const a=t.dataset.xc;if(a==='pick')pickCover();else if(a==='def')useCover(false);else if(a==='my')useCover(true);else if(a==='how'){draw();document.getElementById('xi').scrollTop=0}else if(a==='bk')lawBk();else if(a==='rs')lawRs()});
 links();fill();
 const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';

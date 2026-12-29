@@ -1,5 +1,5 @@
 // 啟用前先存好整個網頁；打開時交出手機裡存好的那一份。
-const VER='c5d689b495',C='lawshell';
+const VER='1a92fb1545',C='lawshell';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C),o=await c.match('shell');
  if(o?.headers.get('X-Ver')!==VER){const r=await fetch('index.html?'+VER,{cache:'no-store'});if(!r.ok)throw Error(r.status);const t=await r.text();if(!t.includes("const VER='"+VER+"'")||!t.trimEnd().endsWith('</html>'))throw Error('incomplete');await c.put('shell',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8','X-Ver':VER}}))}
  await self.skipWaiting()})()));
